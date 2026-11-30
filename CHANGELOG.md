@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.4.0 · 2026-11-30
+
+Minor: **Verdichtung** des Manifests (5 999 → 5 439 von 6 000 Tokens, Kern 1 101 → 1 133 von 1 500) und drei neue Regeln aus bestätigten Learnings. Die Bedeutung bestehender Regeln ändert sich nicht. Keine Migration nötig; Tag-URLs auf `v2.4.0` umstellen. Die Prüfung nach dem Verdichten (§9.1) durch einen unabhängigen Prüfer fand acht abgeschwächte Stellen; alle sind wiederhergestellt (siehe „Nach Prüfung wiederhergestellt“).
+
+### Verdichtung (§9.1)
+
+- **Tabellen in Fließtext oder Listen** (§0.1, §3, §5.1, §9): gleiche Aussagen, weniger Rahmen. §0.1 behält nur, was der Kern nicht nennt (Entfällt, Phase 0, Plandatei).
+- **§0.2 Beispielblock für die Anweisungsdatei gestrichen:** Verweis auf [ANLEITUNG §3.1](ANLEITUNG.md#31-claude-code), dort steht derselbe Text je Variante (Online-Verweis, lokaler Klon).
+- **Aus dem Manifest in den Kern verwiesen** (steht dort bereits, Kern wird immer geladen): „Ergebnis zuerst, Ungeprüftes benennen“ (§5.6), „im Werkzeug sperren, Prompt-Regeln sind keine Sicherheitsgrenze“ (§5.5), Belege und Status je Kriterium (§5.4).
+- **Zusammengelegt:** §4, §5.4, §6.1 („UI-Texte“ beim Zielsystem), §6.2, §6.3 (Kontext wiederverwenden und messen), §7.2, §8 (Zielgeräte mit Messen), §11.
+- **Begründungen gestrichen, Regeln geblieben:** §5.1.1 „frischer Kontext ist der Gewinn“, §5.1.2 „die Ebene frisst die Ersparnis“ und „schmale Werkzeuge senken die Grundlast“, §0.3 und §10 Erläuterungen, „oder lokale Notizdatei“ (§10, steht im Kern „Lernen“).
+- **Sprachlich gekürzt** ohne Bedeutungsänderung: alle übrigen Stellen (z. B. §2, §5.2, §5.5, §7.3, §9).
+- Eine Pflicht ersatzlos zu streichen war nicht beabsichtigt; jede Stelle ist gekürzt, zusammengelegt oder verschoben.
+
+### Nach Prüfung wiederhergestellt (§9.1)
+
+- §4 „Wartezeit nutzen“; §5.1.2 `blockiert` mit Optionen **und Empfehlung**, Korrekturrunden mit `korrektur-brief.md`; §5.6 UNGEPRÜFT und Lücken sichtbar; §8 Geräte **mit Systemversion**; §9.1 neue Regel ans Abschnittsende.
+- Copilot-Kurzblock (`prompts/copilot.md`), der den Kern ersetzt: Konfidenz je Befund, Blockade schwerer Befunde mit hoher Konfidenz, Stopp nach drei gleichen Fehlern, frische Belege, vier Status je Kriterium (vorher nur erfüllt/offen/ungeprüft; Fertig-Regel angeglichen). Der Block bleibt unter der Grenze von 8 000 Zeichen (vorher 7 981, jetzt 7 991); dafür sprachlich gekürzt, ohne Regel zu streichen.
+- Nicht übernommen: Die Vorlage für die Anweisungsdatei (§0.2) fehlt im Copilot-Weg; dort gibt es keine Anweisungsdatei, die Vorlage ist dort ohne Nutzen.
+
+### Neu
+
+- **§2 Punkt 8 und Kern „Ausgabe an den Menschen“:** Abschlussfragen am Ende einer Antwort („Soll ich das committen und hochladen?“, „… bauen/deployen/veröffentlichen?“, „Soll ich weitermachen?“) gehen über das Frage-Werkzeug, nicht als Satz im Text.
+- **§6.1 Listen an Shell und CLIs** als Array oder ausgeschrieben übergeben, Ergebnis auf „nichts passiert“ prüfen, nicht nur am Exitcode (L-023, 2 Beobachtungen).
+- **§9.1 Prüfung nach dem Verdichten** und nach dem Ersetzen durch Verweise: Regel für Regel alt gegen neu, Verweisziel und jeden Verteilungsweg prüfen, Gestrichenes mit Begründung listen (L-067, L-070).
+
+### Learnings
+
+- Übernommen und ins Archiv: **L-023** → §6.1, **L-067** → §9.1.
+- Neu: **L-073** Abgebrochenes Review ist unvollständig (1 Beobachtung).
+- Verfallen: keine (kein `neu`-Eintrag älter als 30 Tage ohne zweite Beobachtung; ältester Block 2026-11-21).
+
+### Kandidaten für Regeln (nicht ins Manifest übernommen)
+
+- **L-070** (1 Beobachtung): vor dem Ersetzen durch Verweise prüfen, ob jeder Verteilungsweg das Ziel mitliefert; als Prüfpunkt in §9.1 bereits berücksichtigt, eigene Regel erst bei zweiter Beobachtung.
+- Sonst keine Learnings mit zwei unabhängigen Beobachtungen offen.
+
+### Geändert
+
+- Versionsangaben und Tag-URLs auf `v2.4.0` (README, `llms.txt`, ANLEITUNG, Import- und Copilot-Prompt, AGENTS.md, Kern, Manifest); Stand des Manifests 30.11.2026.
+
 ## 2.3.0 · 2026-11-26
 
 Minor: Erfahrungen aus der Skill-Praxis ins Playbook, in die Beispiele und in die Learnings zurückgeführt. **Keine neue Manifest-Regel, keine Bedeutungsänderung:** Manifest und Kern unverändert bis auf die Versionszeile (Grundlast Kern 1 101 / 1 500, Manifest 5 999 / 6 000). Keine Migration nötig; Tag-URLs auf `v2.3.0` umstellen.

@@ -11,6 +11,19 @@ Einträge ziehen hierher um, sobald sich ihr Status von `neu` ändert (CONTRIBUT
 
 ---
 
+## 2026-11-26 · Skill-Praxis und Regelwerk-Release
+
+Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein bestehendes Setup aufgenommen, aktualisiert und gegen Änderung geschützt; dazu kamen Erfahrungen aus der Pflege eines Regelwerks mit Prüfskripten und Pull Requests.
+
+### L-067 · Verdichten verliert leise Teilbedingungen
+- **Beobachtung:** Beim Kürzen eines Regelwerks unter eine feste Obergrenze und beim Verschlanken eines lokalen Ergänzungs-Skills auf Verweise ging eine Reihe von Regeln verloren oder wurde still abgeschwächt (Zusätze wie „gleichwertig“ oder „und Fehlschläge“ entfielen; einige Regeln standen im Verweisziel gar nicht). Erst ein Review Regel für Regel, alt gegen neu, fand sie. Zwei unabhängige Vorgänge an verschiedenen Tagen: Verdichtung des Regelwerks (12 abgeschwächte Regeln) und Verschlanken eines lokalen Skills (12 fehlende Regeln).
+- **Regel:** Nach jeder Verdichtung ein Review, das jede Regel alt gegen neu vergleicht und bei Verweisen prüft, ob das Ziel sie wirklich enthält; gestrichene oder zusammengelegte Regeln mit Begründung auflisten.
+- **Auslöser:** Kürzen unter eine Größengrenze, Ersetzen von Text durch Verweise.
+- **Beobachtungen:** 2
+- **Status:** übernommen §9.1
+
+---
+
 ## 2026-11-24 · Regeln für Abnahme, Abbruch und Zustand
 
 Kontext: Ein Koordinator prüfte seine Arbeitsweise gegen wiederkehrende Schwachstellen aus früheren Aufgaben: Korrekturschleifen ohne Fortschritt, Review-Runden für unsichere Befunde, Abnahmen mit veralteten Belegen, verlorener Stand nach Kontextkürzung.
@@ -127,6 +140,18 @@ Kontext: kleiner Benchmark (7 Aufgaben, 6 Modelle über ein Modell-Gateway) zur 
 ### L-026 · Bewertungen mit plausibel falschen Antworten testen
 - **Beobachtung:** Die automatischen Bewertungen wurden mit Musterlösung und offensichtlichem Unsinn geprüft und galten als korrekt. Der Reviewer fand in drei Runden Lücken: vertauschte Zuordnungen, Doppel-Einträge, eingefügte Widersprüche und Leerantworten wurden nicht oder falsch gewertet. Die erste Auswertung zog dadurch zu weite Schlüsse.
 - **Regel:** Jede Bewertung zusätzlich mit gezielt verfälschten, plausibel aussehenden Antworten testen und Fehlläufe als 0 zählen. Schlüsse auf die getestete Aufgabenart begrenzen.
+- **Status:** übernommen §6.1
+
+---
+
+## 2026-11-21 · Veröffentlichen und Umbenennen eines Repos
+
+Kontext: ein Dokumentations-Repo zweimal umbenannt, über Pull Requests geändert und mit Versions-Tags veröffentlicht.
+
+### L-023 · Shell-Eigenheiten vor Schleifen bedenken
+- **Beobachtung:** Eine Schleife, die Zeichenketten mit Leerzeichen in Wörter zerlegen sollte, scheiterte in einer Shell ohne automatische Wortaufteilung. Keine der geplanten Aktionen wurde ausgeführt.
+- **Regel:** Bei Schleifen über Listen mit Leerzeichen Einzelbefehle oder Arrays verwenden. Die Ausgabe auf „nichts passiert“ prüfen, nicht nur auf Fehlermeldungen.
+- **Beobachtungen:** 2 (zweite Beobachtung: mehrere Skill-Namen in einer zsh-Variable gingen als ein Argument an eine CLI, Ergebnis „keine passenden Skills“; Listen als Array oder ausgeschrieben übergeben und das Ergebnis per Liste oder Status prüfen, nicht am Exitcode)
 - **Status:** übernommen §6.1
 
 ---

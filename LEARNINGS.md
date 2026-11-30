@@ -12,6 +12,18 @@ Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen (MANIFEST §9).
 
 ---
 
+## 2026-11-26 · Review-Runden mit Schrittlimit
+
+Kontext: Ein Koordinator ließ Prüfer in mehreren Runden gegen Schrittlimits laufen und korrigierte nach deren Meldungen.
+
+### L-073 · Abgebrochenes Review ist unvollständig
+- **Beobachtung:** Ein Prüfer meldete am Schrittlimit nur einen Teil seiner Befunde; die vollständige Notiz kam später. Die nächste Runde lief bereits, vier Befunde blieben zwei Runden lang unbearbeitet.
+- **Regel:** Meldet ein Prüfer Schrittlimit oder fehlende Notiz, das Review als unvollständig behandeln: Notiz abwarten oder neu prüfen lassen, bevor korrigiert und erneut geprüft wird. Im Prüfer-Brief verlangen, die Notiz zuerst anzulegen.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
 ## 2026-11-26 · Skill-Praxis und Regelwerk-Release
 
 Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein bestehendes Setup aufgenommen, aktualisiert und gegen Änderung geschützt; dazu kamen Erfahrungen aus der Pflege eines Regelwerks mit Prüfskripten und Pull Requests.
@@ -45,13 +57,6 @@ Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein beste
 - **Beobachtung:** Nach bereinigter Historie trug der Merge-Commit eines Pull Requests wieder den Anzeigenamen des Kontos, weil die Plattform den Merge im Namen des Profils erstellt.
 - **Regel:** Autorenregeln gelten auch für Plattform-Merges: Profilnamen vorher anpassen oder lokal mergen und pushen.
 - **Beobachtungen:** 1
-- **Status:** neu
-
-### L-067 · Verdichten verliert leise Teilbedingungen
-- **Beobachtung:** Beim Kürzen eines Regelwerks unter eine feste Obergrenze und beim Verschlanken eines lokalen Ergänzungs-Skills auf Verweise ging eine Reihe von Regeln verloren oder wurde still abgeschwächt (Zusätze wie „gleichwertig“ oder „und Fehlschläge“ entfielen; einige Regeln standen im Verweisziel gar nicht). Erst ein Review Regel für Regel, alt gegen neu, fand sie. Zwei unabhängige Vorgänge an verschiedenen Tagen: Verdichtung des Regelwerks (12 abgeschwächte Regeln) und Verschlanken eines lokalen Skills (12 fehlende Regeln).
-- **Regel:** Nach jeder Verdichtung ein Review, das jede Regel alt gegen neu vergleicht und bei Verweisen prüft, ob das Ziel sie wirklich enthält; gestrichene oder zusammengelegte Regeln mit Begründung auflisten.
-- **Auslöser:** Kürzen unter eine Größengrenze, Ersetzen von Text durch Verweise.
-- **Beobachtungen:** 2
 - **Status:** neu
 
 ### L-066 · Verwaiste Lock-Datei im Arbeitsordner
@@ -250,10 +255,4 @@ Kontext: ein Dokumentations-Repo zweimal umbenannt, über Pull Requests geänder
 ### L-022 · Raw-URLs erst nach dem Veröffentlichen abfragen
 - **Beobachtung:** Eine Datei-URL wurde abgefragt, bevor der Tag existierte. Das CDN speicherte die 404 einige Minuten lang (`x-cache: HIT`), auch nachdem der Tag veröffentlicht war. Ein Query-Parameter umging den Cache nicht.
 - **Regel:** Veröffentlichte Inhalte zuerst lokal prüfen (`git show <ref>:<datei>`), online erst danach. Bei 404 die Cache-Header lesen und eine andere Datei unter demselben Ref testen, bevor man einen Fehler meldet.
-- **Status:** neu
-
-### L-023 · Shell-Eigenheiten vor Schleifen bedenken
-- **Beobachtung:** Eine Schleife, die Zeichenketten mit Leerzeichen in Wörter zerlegen sollte, scheiterte in einer Shell ohne automatische Wortaufteilung. Keine der geplanten Aktionen wurde ausgeführt.
-- **Regel:** Bei Schleifen über Listen mit Leerzeichen Einzelbefehle oder Arrays verwenden. Die Ausgabe auf „nichts passiert“ prüfen, nicht nur auf Fehlermeldungen.
-- **Beobachtungen:** 2 (zweite Beobachtung: mehrere Skill-Namen in einer zsh-Variable gingen als ein Argument an eine CLI, Ergebnis „keine passenden Skills“; Listen als Array oder ausgeschrieben übergeben und das Ergebnis per Liste oder Status prüfen, nicht am Exitcode)
 - **Status:** neu
