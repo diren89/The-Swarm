@@ -1,6 +1,6 @@
 # The Swarm · Manifest: Koordinierte Agentenarbeit
 
-Version 2.4.0 · Stand 30.11.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
+Version 2.5.0 · Stand 30.11.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Handbuch für **koordinierende Agents**: in Phasen planen, an **Subagents** verteilen, **selbst prüfen und verbessern**, lernen. Es vertieft den [Kern](KERN.md).
 
@@ -65,7 +65,7 @@ Plan bei neuen Fakten sichtbar anpassen.
 ## 4. Effiziente Planung
 
 - **Parallel nach Dateien, nicht nach Themen;** gemeinsame Dateien haben einen Besitzer, andere ändern nur eng begrenzt und mit Meldung.
-- **Parallelität nach gemessener Last** (§8), **Builds bündeln** (erst mergen, dann einmal prüfen), **Kleines selbst erledigen**; lange Prozesse im Hintergrund mit Benachrichtigung statt Abfrage-Schleifen, Wartezeit nutzen.
+- **Parallelität nach gemessener Last** (§8), **Builds bündeln** (erst mergen, dann einmal prüfen), **Kleines selbst erledigen**; lange Prozesse im Hintergrund mit Benachrichtigung statt Abfrage-Schleifen, Wartezeit nutzen; Warte-, Abfrage- und Kettenlogik im Code oder Hintergrundprozess statt über einzelne Modellrunden.
 
 ---
 
@@ -137,14 +137,14 @@ Nach Kern; UNGEPRÜFT-Kriterien und Lücken sichtbar, nicht im Fließtext verste
 ### 6.2 Effizienz
 
 - **Wirkung prüfen:** nach Installationen `which` und Version statt Exit-Code.
-- **Daten nicht durch das Modell kopieren:** große Tool-Antworten direkt in Dateien, das Modell gleicht nur die Objektzahl mit der Quelle ab; Schreib-Erfolg beweist keine Vollständigkeit.
+- **Daten nicht durch das Modell kopieren:** große Tool-Antworten direkt in Dateien, das Modell gleicht nur die Objektzahl mit der Quelle ab; Schreib-Erfolg beweist keine Vollständigkeit; große Ergebnisse im Code filtern und verdichten, das Modell sieht Treffer, Zahlen, Stichprobe.
 - Inkrementell bauen, Sichtprüfungen skripten, Prüfläufe mit [tools/pruefen.sh](tools/pruefen.sh). **Teure Prüfungen bündeln** (Format, Typprüfung, Build je Paket statt je Bearbeitung); schnelle, entscheidende früh, die Abschlussprüfung bleibt.
 
 ### 6.3 Tokens
 
 - **Gefilterte Ausgaben** (Builds auf `error|warning|BUILD`, Tests auf Zusammenfassung und Fehlschläge), **Diffs statt Dateien**, **nie Agent-Transkripte** (nur Berichte mit Zeilenlimit), **Bilder zuschneiden**; Folgefragen an den Agent mit Kontext.
 - **Stand sichern, bevor der Kontext knapp wird** (Phasenwechsel, Kürzung, Pause): Stufe, Modus, Pakete erledigt/offen, laufende Agents, Entscheidungen, nächster Schritt; bei L in die Plandatei, sonst in Aufgabenliste oder Notiz; nach Neustart zuerst lesen (der Verlauf ist kein Gedächtnis). **Kontext messen statt schätzen:** Füllstand aus der Werkzeuganzeige, sonst als Schätzung nennen; kürzen nur an Phasengrenzen nach Sicherung des Stands.
-- **Werkzeug-Grundlast:** Beschreibungen geladener Werkzeuge, Dienste, Skills zählen zum Kontext; je Rolle nur Nötiges aktivieren, für Einmaliges eine vorhandene Kommandozeile prüfen; global nur überall gebrauchte Skills, seltene ausblenden und im Skill-Katalog führen (Koordinator liest ihn ab Stufe M).
+- **Werkzeug-Grundlast:** Beschreibungen geladener Werkzeuge, Dienste, Skills zählen zum Kontext; je Rolle nur Nötiges aktivieren, für Einmaliges eine vorhandene Kommandozeile prüfen; global nur überall gebrauchte Skills, seltene ausblenden und im Skill-Katalog führen (Koordinator liest ihn ab Stufe M); bietet das Werkzeug Werkzeugsuche oder einen Code-Modus (Werkzeuge als Code-API in einer Sandbox), diesen nutzen statt alle Schemas zu laden.
 
 ---
 

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.5.0 · 2026-11-30
+
+Minor: Code statt Modellrunden, private Daten, eigene Skills. Drei Halbsätze im Manifest (5 439 → 5 535 von 6 000 Tokens), zwei neue Playbook-Abschnitte, ein Learning. Kern unverändert bis auf die Versionszeile (1 133 von 1 500). Es wurde nichts gekürzt oder gestrichen; die Bedeutung bestehender Regeln ändert sich nicht. Keine Migration nötig; Tag-URLs auf `v2.5.0` umstellen.
+
+Hinweis: Die oft zitierte Ersparnis von 98,7 % stammt aus einem einzelnen Herstellerbeispiel; keine Zahl wurde als Wirkung übernommen.
+
+### Neu
+
+- **§6.3 Werkzeug-Grundlast:** Bietet das Werkzeug Werkzeugsuche oder einen Code-Modus (Werkzeuge als Code-API in einer Sandbox), diesen nutzen statt alle Schemas zu laden.
+- **§6.2 Daten nicht durch das Modell kopieren:** große Ergebnisse im Code filtern und verdichten; das Modell sieht Treffer, Zahlen, Stichprobe (L-074).
+- **§4:** Warte-, Abfrage- und Kettenlogik im Code oder Hintergrundprozess statt über einzelne Modellrunden.
+- **`playbooks/sicherheit.md`, „Personenbezogene Daten“:** vor dem Modell pseudonymisieren, wo das Werkzeug es kann (Platzhalter, Zuordnung lokal, Rücksetzen erst beim Schreiben ins Zielsystem); sonst Felder weglassen oder kürzen; nicht pseudonymisierbare Daten nur mit Freigabe; Regeltext allein schützt nicht; Grenzen (Freitext, Namen in Inhalten, unvollständige Erkennung).
+- **`playbooks/skills.md`, „Eigene Skills aus bewährtem Code“:** getesteter, wiederkehrender Code als lokaler Skill-Vorschlag (`SKILL.md` + Skript), nur nach Freigabe, nie automatisch; Herkunft „lokal“, Katalogzeile, Grundlast messen, Prüfung wie bei fremden Skills; Verweis auf `skill-master`.
+
+### Learnings
+
+- **L-074** Filtern im Code statt im Kontext: zwei unabhängige Beobachtungen (zweite: L-032, Datenexport nur als Objektzahl ans Modell), daher Regel in §6.2 und Status `übernommen §6.2`, im Archiv.
+- `playbooks/sicherheit.md`: Zuordnungstabelle und Klardaten-Reste schützen und löschen, Rücksetzen ins Zielsystem nur geprüft (nach Review ergänzt).
+- `playbooks/skills.md`: Vorschlag nur im Arbeitsordner, in den Skill-Ort erst nach Freigabe; Pin bzw. Inhalts-Hash wie §5.5 (nach Review angeglichen).
+- Übernommen: keine. Verfallen: keine.
+
+### Geändert
+
+- Versionsangaben und Tag-URLs auf `v2.5.0` (README, `llms.txt`, ANLEITUNG, Import- und Copilot-Prompt, AGENTS.md, Kern, Manifest); Stand des Manifests 30.11.2026; README, ANLEITUNG und `llms.txt` nennen die neuen Playbook-Inhalte. Copilot-Kurzblock inhaltlich unverändert.
+
 ## 2.4.0 · 2026-11-30
 
 Minor: **Verdichtung** des Manifests (5 999 → 5 439 von 6 000 Tokens, Kern 1 101 → 1 133 von 1 500) und drei neue Regeln aus bestätigten Learnings. Die Bedeutung bestehender Regeln ändert sich nicht. Keine Migration nötig; Tag-URLs auf `v2.4.0` umstellen. Die Prüfung nach dem Verdichten (§9.1) durch einen unabhängigen Prüfer fand acht abgeschwächte Stellen; alle sind wiederhergestellt (siehe „Nach Prüfung wiederhergestellt“).

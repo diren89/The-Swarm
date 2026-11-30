@@ -12,6 +12,7 @@ Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen (MANIFEST §9).
 
 ---
 
+
 ## 2026-11-26 · Review-Runden mit Schrittlimit
 
 Kontext: Ein Koordinator ließ Prüfer in mehreren Runden gegen Schrittlimits laufen und korrigierte nach deren Meldungen.
