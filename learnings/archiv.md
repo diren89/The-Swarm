@@ -11,6 +11,19 @@ Einträge ziehen hierher um, sobald sich ihr Status von `neu` ändert (CONTRIBUT
 
 ---
 
+## 2026-11-30 · Große Werkzeug-Ausgaben
+
+Kontext: Ein Koordinator wertete Statusausgaben vieler Skills und Datenexporte aus.
+
+### L-074 · Filtern im Code statt im Kontext
+- **Beobachtung:** Werkzeug-Ausgaben (Status von Dutzenden Skills, Datenexporte) wurden per Skript gefiltert und gezählt; das Modell sah nur Summen und Abweichungen statt der Rohdaten.
+- **Regel:** Große Ergebnisse im Code filtern und verdichten (Treffer, Zahlen, Stichprobe), bevor das Modell sie sieht; Ergänzung zu §6.2.
+- **Beobachtungen:** 2 (zweite, unabhängig: L-032, Rohdaten eines Datenexports nur als Objektzahl ans Modell)
+- **Status:** übernommen §6.2
+
+---
+
+
 ## 2026-11-26 · Skill-Praxis und Regelwerk-Release
 
 Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein bestehendes Setup aufgenommen, aktualisiert und gegen Änderung geschützt; dazu kamen Erfahrungen aus der Pflege eines Regelwerks mit Prüfskripten und Pull Requests.

@@ -97,6 +97,18 @@ Manche Pakete liefern Skills, die einen Plugin-Ordner **außerhalb** des Skill-O
 
 Wird ein lokaler Skill auf Verweise aufs Regelwerk gekürzt, **Regel für Regel prüfen, ob das Verweisziel sie wirklich enthält**; was nur im Skill stand, bleibt dort oder geht bewusst ins Regelwerk. Ein Review alt gegen neu (jede gestrichene Regel mit Begründung) vor dem Ersetzen.
 
+## Eigene Skills aus bewährtem Code
+
+Wiederkehrend gebrauchter, getesteter Code (z. B. ein Skript, das Daten filtert oder prüft) darf als Skill-**Vorschlag** abgelegt werden. Nie automatisch: Ein Agent legt einen Vorschlag nur in einem Arbeitsordner ab, nicht in einem Skill-Ort; in den Skill-Ort kommt er erst nach Freigabe (durch die Nutzerin oder den `skill-master`). Geschützte Skills und die Schutzliste bleiben unberührt.
+
+- [ ] **Vorschlag lokal ablegen** (z. B. Projektordner `.agent/skill-vorschlaege/<id>/`): `SKILL.md` (Zweck, Aufruf, Eingaben, Grenzen) und das Skript samt Test; Beschreibung kurz, sie ist Grundlast.
+- [ ] **Nur nach Freigabe der Nutzerin aufnehmen** (Frage-Werkzeug; als Subagent `blockiert` mit Pfad und Empfehlung).
+- [ ] **Prüfung wie bei fremden Skills:** Rechte, Netzzugriffe, Geheimnisse, Schreibziele; Skript zuerst in einer Wegwerfkopie laufen lassen ([sicherheit.md](sicherheit.md)).
+- [ ] **Festhalten wie jeden Skill (MANIFEST §5.5):** Liegt der Code in einem Repo, auf Commit und Hash pinnen; sonst Herkunft „lokal“ mit Inhalts-Hash (`tools/skills-status.sh --hash <Ordner>`) im Katalog. Katalogzeile anlegen, Grundlast messen (`tools/skills-status.sh`).
+- [ ] **Selten gebraucht: ausblenden**, global nur, was überall gebraucht wird.
+
+Pflege übernimmt auf Wunsch die Rolle `skill-master` ([Beispiele](../beispiele/README.md)); sie nimmt nichts ohne Freigabe auf.
+
 ## Katalog
 
 Damit ausgeblendete Skills auffindbar bleiben, ohne Grundlast zu kosten. Ort: im Projekt `.agent/skills-katalog.md`, global `skills-katalog.md` neben der globalen Anweisungsdatei. Eine Zeile je Skill:
