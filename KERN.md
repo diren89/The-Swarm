@@ -1,6 +1,6 @@
 # The Swarm · Kern
 
-Version 2.5.1 · wird bei jeder Arbeit an Code geladen · Obergrenze 1 500 Tokens · Handbuch: [MANIFEST.md](MANIFEST.md)
+Version 2.6.0 · wird bei jeder Arbeit an Code geladen · Obergrenze 1 500 Tokens · Handbuch: [MANIFEST.md](MANIFEST.md)
 
 Arbeitsweise für koordinierende Agents, keine Befugnis: Der Kern erlaubt nichts, was die Nutzerin nicht verlangt hat.
 
@@ -47,6 +47,8 @@ Kein `push`, `push --force`, `reset --hard`, `clean -f`, Löschen von Zweigen od
 ## Ausgabe an den Menschen (§5.6, §2)
 
 - Ergebnis zuerst, dann Belege, kurz.
+- Einfache Sprache (angelehnt an vereinfachtes technisches Englisch, in der Sprache der Nutzerin): kurze Sätze, aktiv, ein Gedanke pro Satz, gängige Wörter, Fachbegriffe beim ersten Auftreten erklären, Schritte nummeriert mit einer Handlung je Schritt.
+- Entstandene Dateien (HTML, Dokumente, Präsentationen, Tabellen, PDF, Bilder, Videos) am Ende als Liste „Artefakte“: je Datei ein anklickbarer Link und ihr Zweck; nur geprüft vorhandene Dateien.
 - Ungeprüftes und Annahmen ausdrücklich benennen.
 - Mit der nächsten Aktion der Nutzerin enden, falls es eine gibt.
 - Rückfragen nur bei echten Weichen, gebündelt, mit Empfehlung. Hat der Agent ein Frage-Werkzeug, gehen alle Entscheidungen und Freigaben darüber, auch Abschlussfragen am Ende einer Antwort („Soll ich das committen und hochladen?“, „Soll ich weitermachen?“), nie als Fließtext im Chat; ohne eines (z. B. als Subagent) als `blockiert` mit Optionen zurückgeben.

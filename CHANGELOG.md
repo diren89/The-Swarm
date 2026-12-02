@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.0 · 2026-12-02
+
+Minor: zwei neue Regeln zur Ausgabe an den Menschen (Kern „Ausgabe an den Menschen“, MANIFEST §5.6).
+
+- **Einfache Sprache:** kurze Sätze, aktiv, ein Gedanke pro Satz, gängige Wörter, Fachbegriffe beim ersten Auftreten erklären, Schritte nummeriert mit einer Handlung je Schritt; angelehnt an vereinfachtes technisches Englisch (ASD-STE100), übertragen in die Sprache der Nutzerin.
+- **Artefakt-Liste:** Entstandene Dateien stehen am Ende als Liste mit anklickbarem Link und Zweck; nur geprüft vorhandene Dateien.
+- Copilot-Kurzblock unverändert (Zeichengrenze); dort gelten die Regeln über das Manifest.
+
 ## 2.5.1 · 2026-12-02
 
 Patch: Klarstellung der Veröffentlichungsprüfung, keine neue Regel im Manifest.
