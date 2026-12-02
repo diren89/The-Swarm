@@ -13,6 +13,19 @@ Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen (MANIFEST §9).
 ---
 
 
+## 2026-12-02 · Öffentliches Repo mit Messwert in einem Test
+
+Kontext: Ein Koordinator veröffentlichte ein selbst gebautes Werkzeug als öffentliches Repo. Die Prüfung vor dem Push machte er selbst.
+
+### L-075 · Interne Messwerte nie als Testdaten
+- **Beobachtung:** Ein echter Verbrauchswert eines Firmenschlüssels stand als Testwert in einer Testdatei und ging mit dem ersten Commit öffentlich; erst eine spätere gezielte Suche fand ihn, die Historie musste umgeschrieben werden. Der Koordinator hatte den Messwert als Kontext in den Auftrag geschrieben, der Umsetzer übernahm ihn. Die Prüfung vor dem Push lief ohne eigenen Prüfer und nur mit Suchmustern für Namen, Pfade und Schlüssel; die Zahl traf keines davon.
+- **Regel:** Messwerte in Aufträgen als „nur zur Einordnung, nicht in Code oder Tests“ kennzeichnen und Testwerte erfinden. Die Veröffentlichungsprüfung macht ein eigener read-only-Prüfer und sucht auch interne Betriebsdaten (Beträge, Kennzahlen, Messwerte, Kunden- und Projektnamen) sowie gezielt die Werte, die in Aufträgen und Echtdatenläufen vorkamen.
+- **Auslöser:** Push, Release oder Weitergabe eines Repos, an dem mit echten Daten gearbeitet wurde.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
 ## 2026-11-26 · Review-Runden mit Schrittlimit
 
 Kontext: Ein Koordinator ließ Prüfer in mehreren Runden gegen Schrittlimits laufen und korrigierte nach deren Meldungen.
