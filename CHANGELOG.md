@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.1 · 2026-12-02
+
+Patch: Klarstellung der Veröffentlichungsprüfung, keine neue Regel im Manifest.
+
+- `playbooks/sicherheit.md`, „Veröffentlichungsprüfung“: zwei Prüfpunkte ergänzt – interne Betriebsdaten (Beträge, Kennzahlen, Messwerte, Kunden- und Projektnamen) auch in Tests und Beispieldaten, gezielte Suche nach Werten aus Aufträgen und Echtdatenläufen; Prüfung durch einen eigenen read-only-Prüfer.
+- `LEARNINGS.md`: L-075 „Interne Messwerte nie als Testdaten“ (1 Beobachtung, Pull Request #31).
+
 ## 2.5.0 · 2026-11-30
 
 Minor: Code statt Modellrunden, private Daten, eigene Skills. Drei Halbsätze im Manifest (5 439 → 5 535 von 6 000 Tokens), zwei neue Playbook-Abschnitte, ein Learning. Kern unverändert bis auf die Versionszeile (1 133 von 1 500). Es wurde nichts gekürzt oder gestrichen; die Bedeutung bestehender Regeln ändert sich nicht. Keine Migration nötig; Tag-URLs auf `v2.5.0` umstellen.
