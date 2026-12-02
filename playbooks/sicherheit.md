@@ -16,6 +16,8 @@ Vor Push, Pull Request, Release oder Weitergabe. Der Prüfer ändert nichts und 
 
 - [ ] Arbeitsbaum **und** Git-Historie prüfen (alle Zweige und Tags, die mitgehen), nicht nur den letzten Stand.
 - [ ] Geheimnisse (Tokens, Schlüssel, Zugangsdaten) und persönliche Daten (Namen, Mailadressen, Pfade aus Benutzerverzeichnissen).
+- [ ] Interne Betriebsdaten (Beträge, Kennzahlen, Messwerte, Kunden- und Projektnamen), auch in Tests und Beispieldaten; dazu gezielt nach den Werten suchen, die in Aufträgen und Läufen mit Echtdaten vorkamen (eine Zahl trifft kein allgemeines Muster). Testwerte erfinden; Messwerte in Aufträgen als „nur zur Einordnung, nicht in Code oder Tests“ kennzeichnen ([L-075](../LEARNINGS.md)).
+- [ ] Die Prüfung macht ein eigener read-only-Prüfer, nicht der veröffentlichende Agent.
 - [ ] Binär- und andere nicht textuelle Dateien einzeln ansehen oder als ungeprüft melden (Bilder, Archive, Notebooks, Metadaten).
 - [ ] Autorenangaben aller mitgehenden Commits ([CONTRIBUTING, „Autorenangaben“](../CONTRIBUTING.md)).
 - [ ] Ergebnis: bestanden, Funde (mit Fundstelle) oder offen/blockiert.
