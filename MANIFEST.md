@@ -1,6 +1,6 @@
 # The Swarm · Manifest: Koordinierte Agentenarbeit
 
-Version 2.5.1 · Stand 02.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
+Version 2.6.0 · Stand 02.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Handbuch für **koordinierende Agents**: in Phasen planen, an **Subagents** verteilen, **selbst prüfen und verbessern**, lernen. Es vertieft den [Kern](KERN.md).
 
@@ -120,7 +120,7 @@ Subagents starten ohne Gesprächskontext: alles Nötige, nichts Ablenkendes ([Vo
 
 ### 5.6 Ausgabe an den Menschen
 
-Nach Kern; UNGEPRÜFT-Kriterien und Lücken sichtbar, nicht im Fließtext versteckt; die nächste Aktion nennt, was die Nutzerin tun muss; lange Details in Dateien, in der Antwort nur der Pfad.
+Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken sichtbar, nicht im Fließtext versteckt; die nächste Aktion nennt, was die Nutzerin tun muss; lange Details in Dateien, in der Antwort nur der Pfad.
 
 ---
 
