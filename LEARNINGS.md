@@ -13,6 +13,38 @@ Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen (MANIFEST §9).
 ---
 
 
+## 2026-12-03 · Kostenmaßnahmen für einen Koordinator gemessen
+
+Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß gewordene Sitzung an eine neue und maß danach Maßnahmen gegen seine eigenen Kosten. Dafür liefen drei feste Aufgaben (Doku-Release, Feature mit Tests, Review eines fremden Repos) mit versteckter Abnahme bzw. Lösungsschlüssel je zweimal vor und nach jeder Maßnahme.
+
+### L-076 · Übergabe nicht in nicht interaktiven Lauf
+- **Beobachtung:** Der Koordinator startete die Nachfolge-Sitzung über den Kommandozeilen-Lauf des Werkzeugs im Hintergrund. In diesem Modus war das Frage-Werkzeug gesperrt; Freigaben per Dialog scheiterten, die Sitzung konnte nur im Fließtext fragen. Über die Schnittstelle des laufenden Servers gestartete Sitzungen fragten normal.
+- **Regel:** Nachfolge-Sitzungen so starten, dass sie interaktiv sind (z. B. über die Server-Schnittstelle des Werkzeugs), und das Frage-Werkzeug in der neuen Sitzung zuerst prüfen. Die alte Sitzung erkennbar umbenennen und archivieren.
+- **Auslöser:** Sitzungsübergabe wegen großem Kontext.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-077 · Messaufgaben mit fester Stufe
+- **Beobachtung:** Die ersten Messaufgaben waren klein. Der Koordinator stufte alle Läufe als einfach ein und erledigte sie ohne Subagent; die zu messenden Delegations-Maßnahmen konnten dort gar nicht wirken. Erst größere Aufgaben mit ausdrücklich verlangter Stufe und unabhängigem Prüfer ergaben eine brauchbare Basis.
+- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-078 · Kostenregeln an Gesamtkosten messen
+- **Beobachtung:** Zwei Regeln für den Koordinator (mehr an Subagents abgeben; keine eigenen Aufrufe nur für Statusmeldungen) senkten seinen Kostenanteil deutlich und seine eigenen Kosten leicht, bei gleicher Qualität. Die Gesamtkosten stiegen dabei, weil die Arbeit zur Umsetzer-Rolle wanderte und die Grundlast des Koordinators je Aufruf blieb. Eine geplante Kontextgrenze hätte nie gegriffen, weil der Kontext bei diesen Aufgaben weit darunter blieb.
+- **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
+- **Widerspruch:** Die Steigerung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet.
+- **Beobachtungen:** 1
+- **Status:** neu (ergänzt L-046)
+
+### L-079 · Prüfer ohne Laufrecht meldet Unprüfbares
+- **Beobachtung:** Ein Prüfer sollte ein Skript mit eigenen Läufen prüfen. Seine Rechte sperrten Befehle mit dem Konfigurationspfad, in dem das Skript lag. Er prüfte nur den Code und meldete Kriterien als „teilweise“, ohne dass die Ursache im Ergebnis vorne stand.
+- **Regel:** Vor dem Prüfauftrag klären, ob der Prüfer die verlangten Befehle ausführen darf; sonst Belege aus eigenen Läufen mitgeben oder die Rechte mit der Nutzerin klären, ohne Sperren zu umgehen. Gesperrte Läufe meldet der Prüfer als „ungeprüft“ mit Grund.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
 ## 2026-12-02 · Öffentliches Repo mit Messwert in einem Test
 
 Kontext: Ein Koordinator veröffentlichte ein selbst gebautes Werkzeug als öffentliches Repo. Die Prüfung vor dem Push machte er selbst.
