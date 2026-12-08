@@ -1,4 +1,4 @@
-<img src="assets/icon/the-swarm-icon.svg" alt="Signet The Swarm: vier Flugbahnen laufen auf einen gelben Punkt zu" width="96" height="96">
+<p align="center"><img src="assets/the-swarm-banner.svg" alt="The Swarm – Arbeitswissen für KI-Agents, die koordiniert in Phasen arbeiten" width="720"></p>
 
 # The Swarm
 
