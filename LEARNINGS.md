@@ -13,6 +13,41 @@ Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen (MANIFEST §9).
 ---
 
 
+## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
+
+Kontext: Ein Koordinator sollte Agents steuern, die in einem persönlichen Notizbestand (Markdown-Wissensspeicher) arbeiten, und deren Rückfragen an die Nutzerin weitergeben. Vor der Umsetzung liefen Proben mit einem Probe-Agent auf Testbeständen, danach echte Läufe des neuen Agents und zwei unabhängige Reviews.
+
+### L-080 · Hilfsagent hebelt Allowlist aus
+- **Beobachtung:** Ein eng berechtigter Worker durfte einen Such-Agent starten. Der Such-Agent lief mit seinen eigenen, weiteren Rechten (Web, fremde Ordner, Rückfragen), nicht mit einer Teilmenge der Rechte des Workers.
+- **Regel:** In Werkzeugen mit Rechten je Agent gelten die Rechte eines Workers nur für ihn selbst; startet er Subagents, gilt deren eigene Allowlist. Eng berechtigte Worker starten dort keine weiter berechtigten Agents. (Werkzeuge mit globaler Sandbox für alle Agents: siehe Grenzen je Werkzeug in `beispiele/README.md`.)
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-081 · Prüfwerkzeug mit Reparaturmodus schreibt
+- **Beobachtung:** Ein Prüfskript mit Reparaturoption änderte Dateien direkt. Ein Shell-Recht auf „Prüfskript mit beliebigen Argumenten“ umging damit das Schreibverbot des Agents. Ein Dateiname, der wie eine Option aussah, ließ die Prüfung zudem leer und mit Erfolg enden.
+- **Regel:** Prüfwerkzeuge über einen Lese-Wrapper freigeben: Optionen ablehnen, Argumentende vor die Pfade setzen, Anzahl geprüfter Dateien gegen die Eingabe abgleichen.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-082 · Agent mit Shell erreicht lokale Steuerung
+- **Beobachtung:** Ein Koordinator mit Shell und Code-Ausführung (HTTP-Client) hätte die lokale Steuer-API des Agent-Werkzeugs erreichen können: Sitzungen mit eigenen Rechten anlegen, Freigaben anderer Sitzungen beantworten. Eine Sperre einzelner Befehle wäre leicht zu umgehen gewesen.
+- **Regel:** Verbote gegen die eigene Steuer-API sind nur Regeln, solange Shell oder freie Netzwerkaufrufe offen sind. Den Plan das als Restrisiko nennen lassen; Sitzungen mit Freigaben öffnet die Nutzerin selbst.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-083 · Rückfragen als Pflichtblock im Bericht
+- **Beobachtung:** Ein Worker ohne Frage-Werkzeug meldete Weichen, Freigaben und Warnungen in einem festen Block am Ende jedes Berichts (Art, Dringlichkeit, Text, Optionen, Bezug) und stoppte an der Weiche. Der Koordinator gab sie unverändert per Auswahl-Dialog weiter und setzte genau diese Sitzung mit der Antwort fort. Der Worker verweigerte dabei zweimal einen riskanten Prüfschritt und fragte nach.
+- **Regel:** Ergänzt §5.1.2 (Weichen als `blockiert`, vgl. L-050) für Worker, die nicht Code bauen: Sie beenden jeden Bericht mit einem Pflichtblock für die Nutzerin (auch leer) und stoppen an Weichen; der Koordinator gibt die Optionen unverändert weiter, kennzeichnet die Herkunft, entscheidet nie selbst und fordert einen fehlenden Block nach.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-084 · Sitzungsordner und fortgesetzte Sitzungen
+- **Beobachtung:** Ein Subagent lief im Ordner des Koordinators, nicht im Datenbestand; nur absolute Pfadregeln plus Freigabe des externen Ordners wirkten. Ein kleines Modell kürzte einen Pfad mit Leerzeichen. Eine fortgesetzte Subagent-Sitzung behielt nach einer Rechteänderung ihren alten Werkzeugsatz.
+- **Regel:** Für Agents mit eigenem Datenbestand Pfade absolut erlauben und im Brief wörtlich vorgeben. Die Probe nach einer Rechteänderung (§5.5, L-027) in einer frischen Sitzung laufen lassen; vor der Änderung gestartete Sitzungen dieser Rolle danach nicht mehr fortsetzen, sondern neu starten.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+
 ## 2026-12-03 · Kostenmaßnahmen für einen Koordinator gemessen
 
 Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß gewordene Sitzung an eine neue und maß danach Maßnahmen gegen seine eigenen Kosten. Dafür liefen drei feste Aufgaben (Doku-Release, Feature mit Tests, Review eines fremden Repos) mit versteckter Abnahme bzw. Lösungsschlüssel je zweimal vor und nach jeder Maßnahme.
