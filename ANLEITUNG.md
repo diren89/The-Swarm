@@ -58,7 +58,7 @@ Diese Anleitung erklärt, wie du The Swarm einrichtest (global, pro Projekt, fü
 
 Du hast zwei Wege, die sich kombinieren lassen:
 
-- **Online-Verweis (Variante A):** Die Anweisungsdatei nennt die Raw-URLs eines **festen Tags** (`v2.6.0`, nie `main`), und der Agent liest den Kern und ab Stufe M das Manifest dort. Das braucht kein Klonen, setzt aber einen Agent mit Webzugriff voraus. Die Version ändert sich erst, wenn du den Tag im Absatz änderst.
+- **Online-Verweis (Variante A):** Die Anweisungsdatei nennt die Raw-URLs eines **festen Tags** (`v2.6.1`, nie `main`), und der Agent liest den Kern und ab Stufe M das Manifest dort. Das braucht kein Klonen, setzt aber einen Agent mit Webzugriff voraus. Die Version ändert sich erst, wenn du den Tag im Absatz änderst.
 - **Lokaler Klon (Variante B):** Das Repo liegt auf der Platte, auf dem neuesten Tag ausgecheckt. Das funktioniert offline und ist schnell; du aktualisierst bewusst mit `bash ~/.the-swarm/tools/update.sh`.
 
 **Empfehlung:** global mit lokalem Klon (3.1 B), damit The Swarm in jedem Projekt geladen wird, ohne dass der Agent erst etwas abrufen muss.
@@ -70,7 +70,7 @@ Du hast zwei Wege, die sich kombinieren lassen:
 Am schnellsten geht es, wenn der Agent selbst einrichtet. Öffne eine neue Sitzung in deinem Werkzeug und schreib:
 
 ```text
-Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/prompts/import.md und folge dem Prompt darin.
+Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/prompts/import.md und folge dem Prompt darin.
 ```
 
 So arbeitet der Agent den Prompt ab:
@@ -93,9 +93,9 @@ Datei `~/.claude/CLAUDE.md` anlegen oder ergänzen:
 
 ```markdown
 ## Arbeitsweise (Default für alle Code-Projekte)
-Bei jeder Arbeit an Code gilt „The Swarm“ v2.6.0:
-Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/KERN.md lesen. Ab Stufe M zusätzlich
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
+Bei jeder Arbeit an Code gilt „The Swarm“ v2.6.1:
+Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md lesen. Ab Stufe M zusätzlich
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
 Vorrang: Sicherheit und Rechte im Werkzeug > meine Anweisungen > Projektregeln > Skill > Manifest.
 Learnings lokal in .agent/learnings.md des Projekts sammeln; Pull Request nur auf meinen ausdrücklichen Wunsch.
 ```
@@ -112,7 +112,7 @@ Dann in `~/.claude/CLAUDE.md` (Claude Code lädt Dateien, die mit `@` importiert
 ```markdown
 ## Arbeitsweise (Default für alle Code-Projekte)
 Bei jeder Arbeit an Code gilt „The Swarm“ (lokaler Klon ~/.the-swarm, auf einem Release-Tag).
-Immer: ~/.the-swarm/KERN.md lesen. Ab Stufe M zusätzlich ~/.the-swarm/MANIFEST.md und in
+Der Kern ist unten importiert und gilt immer; nicht erneut lesen. Ab Stufe M zusätzlich ~/.the-swarm/MANIFEST.md und in
 ~/.the-swarm/LEARNINGS.md nur Einträge mit Status neu.
 Vorrang: Sicherheit und Rechte im Werkzeug > meine Anweisungen > Projektregeln > Skill > Manifest.
 Learnings lokal in .agent/learnings.md des Projekts sammeln; Pull Request nur auf meinen ausdrücklichen Wunsch.
@@ -130,7 +130,7 @@ Denselben Absatz in die `CLAUDE.md` im Projektordner schreiben. Projektregeln da
 - Global: `~/.codex/AGENTS.md`
 - Projekt: `AGENTS.md` im Repository-Wurzelverzeichnis
 
-Inhalt wie in 3.1 A. Mit lokalem Klon nimmst du den Absatz aus 3.1 B ohne die `@`-Zeile (Kern immer lesen, Manifest ab Stufe M).
+Inhalt wie in 3.1 A. Mit lokalem Klon nimmst du den Absatz aus 3.1 B ohne die `@`-Zeile und ersetzt den Satz „Der Kern ist unten importiert …“ durch „Immer: ~/.the-swarm/KERN.md lesen.“
 
 ### 3.3 Gemini CLI
 
@@ -162,9 +162,9 @@ Grenzen: Copilot nimmt die Rollen nacheinander ein und ist kein unabhängiger Pr
 Lade `KERN.md` und stelle ihn in den System-Prompt; ab Stufe M kommen `MANIFEST.md` und die Einträge aus `LEARNINGS.md` dazu. Immer vom festen Tag, nie von `main`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/KERN.md -o KERN.md
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/MANIFEST.md -o MANIFEST.md
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/LEARNINGS.md -o LEARNINGS.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md -o KERN.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/MANIFEST.md -o MANIFEST.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/LEARNINGS.md -o LEARNINGS.md
 ```
 
 ```text
@@ -311,11 +311,11 @@ The Swarm wächst durch Erfahrungen, aber nichts wird automatisch veröffentlich
   Das Skript holt die Tags, zeigt die neue Version und den Diff zu `KERN.md` und `MANIFEST.md` und wechselt erst nach deiner Bestätigung. Die Option `-y` überspringt die Bestätigung und ist nur für Skripte gedacht.
 - **Online** gilt die Tag-URL; ein Update ist der bewusste Wechsel des Tags im Absatz der Anweisungsdatei:
   ```text
-  https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.0/KERN.md
+  https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md
   ```
 - **Festpinnen,** wenn ein Team eine feste Fassung will: auf einen Tag auschecken und `update.sh` nicht ausführen:
   ```bash
-  git -C ~/.the-swarm checkout v2.6.0
+  git -C ~/.the-swarm checkout v2.6.1
   ```
 - **Warnung:** Wer im Repo mergen darf, steuert sonst alle Agents, die von `main` laden. Darum lädt The Swarm nur getaggte Stände.
 - **Externe Skills** gleich behandeln: per Lock-Datei auf Commit und Hash festpinnen, Updates nur nach Diff und Freigabe, selten gebrauchte ausblenden und im Skill-Katalog führen ([playbooks/skills.md](playbooks/skills.md)). Stand prüfen mit `bash ~/.the-swarm/tools/skills-status.sh` (ändert nichts).
@@ -331,8 +331,8 @@ The Swarm wächst durch Erfahrungen, aber nichts wird automatisch veröffentlich
 | Agent kann die URL nicht abrufen | kein Webzugriff oder Netz gesperrt | lokalen Klon mit Import nutzen (3.1 B) oder Inhalt in den System-Prompt stellen (3.6); in Microsoft 365 Copilot `prompts/copilot.md` anhängen (3.5) |
 | Zu viel Aufwand bei Kleinigkeiten | Stufe zu hoch gewählt | Stufe S vorgeben; der Agent sollte sonst den Abschnitt „Stufe wählen“ im Kern beachten |
 | Projektregel widerspricht dem Manifest | gewollt | Projektregel gilt, der Rest des Manifests bleibt aktiv |
-| Subagents scheitern mit Worktree-Fehler | Arbeitsverzeichnis liegt nicht im Git-Repo | Agent aus dem Repo heraus starten; Worktree-Ordner in `.gitignore` (LEARNINGS L-008) |
-| Maschine überlastet | zu viele parallele Builds | Parallelität senken und das Limit im lokalen Hardware-Profil notieren (L-004) |
+| Subagents scheitern mit Worktree-Fehler | Arbeitsverzeichnis liegt nicht im Git-Repo | Agent aus dem Repo heraus starten; Worktree-Ordner in `.gitignore` ([Archiv](learnings/archiv.md), L-008) |
+| Maschine überlastet | zu viele parallele Builds | Parallelität senken und das Limit im lokalen Hardware-Profil notieren ([Archiv](learnings/archiv.md), L-004) |
 | Agent meldet „erledigt“, aber es funktioniert nicht | Exit-Code statt Wirkung geprüft | auf den Kern verweisen (Abnahme, MANIFEST §5.4): Wirkung prüfen und als ungeprüft markieren, was nicht geprüft wurde |
 
 ---

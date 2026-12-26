@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.1 · 2026-12-26
+
+Patch: Widersprüche in Vorlagen und Texten korrigiert, keine neue Regel. Tag-URLs auf `v2.6.1` umstellen.
+
+- **Regelhürde einheitlich (§9):** `playbooks/phase-retro.md` ließ „offensichtlich allgemein“ als Ersatz für die zweite Beobachtung zu und schrieb Learnings direkt in `LEARNINGS.md`; jetzt zwei unabhängige Beobachtungen und lokal zuerst. `playbooks/benchmark.md`: Ein Benchmark zählt als eine Beobachtung, nicht je Lauf.
+- **Eine Skala für die Schwere:** kritisch, wichtig, Kleinigkeit (wie §7.2) auch im Kern, in der Rolle `reviewer` und in den Skills `fremd-review` und `orchestrierung` (vorher kritisch, hoch, mittel, niedrig). Zuordnung: hoch → wichtig; mittel und niedrig → Kleinigkeit. Es blockieren weiterhin die oberen beiden Stufen mit hoher Konfidenz; „schwer“ im Kern heißt jetzt ausdrücklich „kritisch oder wichtig“.
+- **Import-Prompt:** Die Ausnahme für Beispiel-Rollen steht jetzt bei der Regel, zu der sie gehört („nur die eine Anweisungsdatei ändern“), nicht mehr hinter „nie von `main`“.
+- **Claude Code mit lokalem Klon:** Der Absatz verlangt nicht mehr, den per `@` importierten Kern zusätzlich zu lesen (ANLEITUNG §3.1 B, Import-Prompt). Bestehende Einträge funktionieren weiter; die Zeile kann von Hand angepasst werden.
+- **ANLEITUNG §9:** Verweise auf L-004 und L-008 zeigen auf das Archiv.
+- **Learnings-Pflege:** 17 Einträge verfallen, 5 als bereits übernommen vermerkt (L-045, L-059, L-060, L-061, L-063), alle im Archiv; L-040 und L-046 mit zweiter Beobachtung, bleiben `neu`. Neu seit 2.6.0: L-076 bis L-084.
+
 ## 2.6.0 · 2026-12-02
 
 Minor: zwei neue Regeln zur Ausgabe an den Menschen (Kern „Ausgabe an den Menschen“, MANIFEST §5.6).

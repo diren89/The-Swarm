@@ -118,13 +118,13 @@ Rohdaten je Lauf (eine Zeile je Lauf):
 
 ## Ergebnis zurückgeben
 
-Das Ergebnis wird ein Learning in [LEARNINGS.md](../LEARNINGS.md), anonym und allgemein (keine Repo-, Firmen- oder Personennamen), mit **Beobachtungen** = Zahl der ausgewerteten Läufe:
+Das Ergebnis wird ein Learning in [LEARNINGS.md](../LEARNINGS.md), anonym und allgemein (keine Repo-, Firmen- oder Personennamen), mit **Beobachtungen** = 1: Ein Benchmark ist eine Beobachtung, egal wie viele Läufe er hat. Die Zahl der Läufe steht im Text der Beobachtung.
 
 ```markdown
 ### L-<nächste Nummer> · <Titel, höchstens 6 Wörter>
 - **Beobachtung:** <Aufgabentyp, Zahl der Läufe je Bedingung, Medianwerte und Spannen, Grenzen der Messung>
 - **Regel:** <was daraus für die Arbeitsweise folgt, nur wenn es die Daten tragen>
-- **Beobachtungen:** <Zahl der Läufe>
+- **Beobachtungen:** 1
 - **Status:** neu
 ```
 

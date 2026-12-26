@@ -46,7 +46,7 @@ Die konkreten Modelle stehen als Platzhalter in den Agent-Dateien. Je eindeutige
    4. Rollen-Review durch den `reviewer` mit konkreten Szenarien; Blickwinkel getrennt und in dieser Reihenfolge: Abnahme gegen Kriterien → Code-Review → bei Bedarf Sicherheit (bei L je eigener Lauf, bei M nacheinander in einem)
    5. Sichtprüfung: Screenshots oder Vorschauen gegen Regeln und Absicht
 
-   Berichte sind Behauptungen. UNGEPRÜFT-Angaben selbst nachprüfen oder offen weitergeben. Als Beleg zählt nur der aktuelle Stand (Lauf nach der letzten Änderung, aktuelle Datei:Zeile, eigene Sichtprüfung); je Kriterium Status erfüllt / teilweise / fehlt / UNGEPRÜFT (mit Grund). Schwere Befunde mit hoher Konfidenz blockieren; unsichere schwere gezielt nachprüfen, sonst entscheidet die Nutzerin; unsichere Kleinigkeiten als offene Frage.
+   Berichte sind Behauptungen. UNGEPRÜFT-Angaben selbst nachprüfen oder offen weitergeben. Als Beleg zählt nur der aktuelle Stand (Lauf nach der letzten Änderung, aktuelle Datei:Zeile, eigene Sichtprüfung); je Kriterium Status erfüllt / teilweise / fehlt / UNGEPRÜFT (mit Grund). Kritische und wichtige Befunde mit hoher Konfidenz blockieren; unsichere davon gezielt nachprüfen, sonst entscheidet die Nutzerin; unsichere Kleinigkeiten als offene Frage.
 4. **Korrigieren:**
    - Kleine Fehler (unter etwa 20 % des Ergebnisses) selbst korrigieren.
    - Größere an einen frischen Subagent zurückgeben, mit Übergabe-Brief nach `templates/korrektur-brief.md` (Originalauftrag, Kriterien, Scope, Arbeitsbaum, Diff, Entscheidungen, Befunde, Prüfbefehle, Runde n/3). Rückfragen und kleine Folgefragen gehen an den Agent, der den Kontext schon hat.
