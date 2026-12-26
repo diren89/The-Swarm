@@ -14,10 +14,13 @@ import re
 import sys
 
 DATEIEN = ["AGENTS.md", "ANLEITUNG.md", "KERN.md", "MANIFEST.md", "README.md", "llms.txt", "prompts/copilot.md", "prompts/import.md"]
-# Bewusst feste ältere Nummern: (Datei, Textstelle)
-FEST = [("ANLEITUNG.md", "Seit Version 2.0.0")]
+# Historische Angaben („Seit Version 2.0.0“) bleiben beim Prüfen und Setzen unberührt
+FEST = re.compile(r"[Ss]eit Version $")
 # Versionsnummer, aber kein Abschnitt (§5.1.1, „### 5.1.1“), kein Datum (26.12.2026) und keine IP-Adresse
 NUMMER = re.compile(r"(?<![§\d.])(?<!### )\d+\.\d+\.\d{1,3}(?![\d]|\.\d)")
+# Links auf einen Stand des Repos; [1] ist Tag oder Zweig
+LINK = re.compile(r"(?:githubusercontent\.com/[^/\s]+/The-Swarm/|The-Swarm/(?:blob|raw|tree|archive)/|The-Swarm/(?=(?:main|HEAD)/))"
+                  r"((?:refs/(?:heads|tags)/)?[^/\s)>`\"]+)")
 STAND = re.compile(r"(Stand )(\d{2})\.(\d{2})\.(\d{4})")
 
 p = argparse.ArgumentParser(add_help=True)
@@ -44,11 +47,11 @@ if not m:
 version = m[1]
 
 
-def fest(name, text, pos):
-    return any(name == n and text.startswith(s, pos - s.rfind(" ") - 1) for n, s in FEST)
+def fest(text, pos):
+    return bool(FEST.search(text[max(0, pos - 20):pos]))
 
 
-if a.setzen:
+if a.setzen is not None:
     if not re.fullmatch(r"\d+\.\d+\.\d+", a.setzen):
         print("FAIL Version im Format X.Y.Z angeben")
         sys.exit(2)
@@ -57,7 +60,7 @@ if a.setzen:
 
         def ersetzen(t):
             global zahl
-            if t[0] != version or fest(name, text, t.start()):
+            if t[0] != version or fest(text, t.start()):
                 return t[0]
             zahl += 1
             return a.setzen
@@ -79,12 +82,14 @@ for name, text in texte.items():
         zeile = text.count("\n", 0, t.start()) + 1
         if t[0] == version:
             treffer += 1
-        elif not fest(name, text, t.start()):
+        elif not fest(text, t.start()):
             fehler.append(f"{name}:{zeile}: {t[0]} statt {version}")
     if not treffer:
         fehler.append(f"{name}: nennt Version {version} nicht")
     stellen += treffer
-    for t in re.finditer(r"The-Swarm/(?:blob/|raw/)?(main|HEAD|refs/heads/[^/\s]+)/", text):
+    for t in LINK.finditer(text):
+        if re.sub(r"\.(zip|tar\.gz)$", "", t[1]) in (f"v{version}", f"refs/tags/v{version}"):
+            continue
         fehler.append(f"{name}:{text.count(chr(10), 0, t.start()) + 1}: Link auf {t[1]} statt Release-Tag")
 c = re.search(r"(?m)^## (\d+\.\d+\.\d+) · (\d{4}-\d{2}-\d{2})", changelog)
 s = STAND.search(texte["MANIFEST.md"])

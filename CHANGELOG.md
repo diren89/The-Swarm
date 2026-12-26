@@ -2,11 +2,11 @@
 
 ## 2.7.1 · 2026-12-26
 
-Patch: Automatik für Prüfungen, Update und Version. Keine Regeländerung.
+Patch: Automatik für Prüfungen, Update und Version. Keine Regeländerung in Kern oder Manifest.
 
 - **Prüfungen automatisch:** `.github/workflows/pruefen.yml` startet bei jedem Push und Pull Request alle Prüfungen auf Linux und macOS, nur mit Leserechten und ohne fremde Aktionen. Lokal dasselbe mit `tools/alle-pruefungen.sh`.
-- **`tools/update.sh` zeigt den ganzen relevanten Diff:** Bisher erschienen nur Kern und Manifest mit Inhalt; Änderungen an Learnings, Playbooks, Prompts, Werkzeugen und Beispielen standen nur als Dateiname da, obwohl Agents sie lesen oder ausführen. Der Import-Prompt nennt für ältere Klone denselben Umfang.
-- **`tools/version.py`** prüft und setzt die Versionsnummer in allen acht Dateien, findet Links auf `main` und gleicht Manifest-Stand und CHANGELOG ab.
+- **`tools/update.sh` zeigt den ganzen relevanten Diff:** Bisher erschienen nur Kern und Manifest mit Inhalt; Änderungen an Learnings, Playbooks, Prompts, Werkzeugen und Beispielen standen nur als Dateiname da, obwohl Agents sie lesen oder ausführen. **Beim Wechsel auf 2.7.1 selbst läuft noch das alte Skript:** Den vollen Diff zeigt vorher `git -C ~/.the-swarm fetch --tags` und dann `git -C ~/.the-swarm diff HEAD v2.7.1`. Der Import-Prompt nutzt für ältere Klone deshalb den Weg von Hand.
+- **`tools/version.py`** prüft und setzt die Versionsnummer in allen acht Dateien, findet Links auf `main` und andere Zweige und gleicht Manifest-Stand und CHANGELOG ab.
 - AGENTS.md, CONTRIBUTING („Ablauf“), README, ANLEITUNG und `llms.txt` nennen die neuen Werkzeuge.
 
 ## 2.7.0 · 2026-12-26

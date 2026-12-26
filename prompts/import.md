@@ -45,9 +45,10 @@ Richte für mich „The Swarm“ ein, ein Regelwerk für die Arbeitsweise von KI
    - Enthält sie schon „The-Swarm“ oder „The Swarm“: nichts doppelt eintragen; zeig mir die Stelle
      und frag, ob aktualisiert werden soll.
    - Variante B: Existiert ~/.the-swarm schon und ist ein Git-Repo von diren89/The-Swarm,
-     nicht ungefragt wechseln. Gibt es ~/.the-swarm/tools/update.sh, dieses ausführen (ohne -y): Es zeigt
-     Version und Diff zu allem, was Agents lesen oder ausführen, und wechselt erst nach meiner Bestätigung. Fehlt es
-     (älterer Stand), dasselbe von Hand: `git -C ~/.the-swarm fetch --tags`, neuesten Tag mit
+     nicht ungefragt wechseln. ~/.the-swarm/tools/update.sh zeigt seit Version 2.7.1 vor dem Wechsel den Diff zu
+     allem, was Agents lesen oder ausführen. Stand prüfen: `git -C ~/.the-swarm describe --tags`. Ist er mindestens
+     so neu, das Skript ausführen (ohne -y); es wechselt erst nach meiner Bestätigung. Ist er älter (das Skript fehlt
+     oder zeigt nur KERN.md und MANIFEST.md mit Inhalt), von Hand: `git -C ~/.the-swarm fetch --tags`, neuesten Tag mit
      `git -C ~/.the-swarm tag --sort=-v:refname | head -1` ermitteln, mir `git -C ~/.the-swarm diff --stat HEAD <tag>`
      und `git -C ~/.the-swarm diff HEAD <tag> -- . ':!CHANGELOG.md' ':!learnings' ':!assets'` zeigen und erst nach meiner
      Bestätigung `git -C ~/.the-swarm checkout <tag>`. Sonst (kein Klon) klonen:

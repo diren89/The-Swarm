@@ -5,8 +5,8 @@ set -u
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 cd "$(dirname "$0")/.." || exit 1
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-namen=(); pids=()
-start() { local name=$1; shift; "$@" > "$T/$name" 2>&1 & pids+=("$!"); namen+=("$name"); }
+namen=(); pids=(); gestartet=" "
+start() { local name=$1; shift; "$@" > "$T/$name" 2>&1 & pids+=("$!"); namen+=("$name"); gestartet="$gestartet$* "; }
 start grundlast             bash tools/grundlast.sh
 start version               python3 tools/version.py
 start learnings             python3 tools/learnings-pruefen.py
@@ -16,6 +16,9 @@ start test-skills-status    bash tools/test-skills-status.sh
 start test-learnings        bash tools/test-learnings-pruefen.sh
 start test-version          bash tools/test-version.sh
 rc=0; i=0
+for f in tools/test-*.sh tools/*-pruefen.sh tools/*-pruefen.py; do
+  case "$gestartet" in *" $f "*) ;; *) rc=1; echo "FAIL $f wird hier nicht gestartet, bitte eintragen";; esac
+done
 while [ "$i" -lt "${#pids[@]}" ]; do
   name=${namen[$i]}
   if wait "${pids[$i]}"; then
