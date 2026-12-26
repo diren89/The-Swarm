@@ -78,10 +78,11 @@ Commits tragen als Autor nur das Konto-Pseudonym oder die noreply-Adresse des Ho
    bash tools/grundlast.sh
    ```
    Der Kern darf höchstens 1 500 Tokens haben, das Manifest höchstens 6 000 (Schätzung Zeichen/3,5). Wird die Grenze überschritten, wird verdichtet statt die Grenze angehoben.
-4. Bei jeder neuen Version die [README.md](README.md) pflegen: Sie zeigt nur die aktuelle Version und verweist auf [CHANGELOG.md](CHANGELOG.md). Keine Versionstabelle in der README; Neuerungen stehen nur im Changelog.
-5. Vor dem Pull Request die Veröffentlichungsprüfung nach [playbooks/sicherheit.md](playbooks/sicherheit.md) (read-only: Arbeitsbaum und Historie, Geheimnisse, Binärdateien, Autorenangaben, Lieferkette); ein unvollständiger Scan ist kein Bestanden.
-6. Pull Request mit kurzer Begründung öffnen. Ein Mensch prüft und merged. Modelle mergen nicht selbst in `main`.
-7. **Jede Version wird getaggt:** Nach dem Merge setzt der Mensch, der merged, den Tag `v<Version>` annotiert (`git tag -a`) auf den Merge-Commit (oder beauftragt ausdrücklich ein Modell damit). Die Verfallsfrist zählt ab dem Datum des Tags. Nutzerinnen laden nur getaggte Stände, nie `main`.
+4. Bei jeder neuen Version die Nummer mit `python3 tools/version.py --setzen X.Y.Z` setzen (alle Dateien, Stand im Manifest), den Eintrag im CHANGELOG schreiben und die [README.md](README.md) pflegen: Sie zeigt nur die aktuelle Version und verweist auf [CHANGELOG.md](CHANGELOG.md). Keine Versionstabelle in der README; Neuerungen stehen nur im Changelog.
+5. Alle Prüfungen starten: `bash tools/alle-pruefungen.sh`. Dieselben laufen automatisch bei jedem Push und Pull Request (Linux und macOS); gemergt wird nur, wenn sie grün sind.
+6. Vor dem Pull Request die Veröffentlichungsprüfung nach [playbooks/sicherheit.md](playbooks/sicherheit.md) (read-only: Arbeitsbaum und Historie, Geheimnisse, Binärdateien, Autorenangaben, Lieferkette); ein unvollständiger Scan ist kein Bestanden.
+7. Pull Request mit kurzer Begründung öffnen. Ein Mensch prüft und merged. Modelle mergen nicht selbst in `main`.
+8. **Jede Version wird getaggt:** Nach dem Merge setzt der Mensch, der merged, den Tag `v<Version>` annotiert (`git tag -a`) auf den Merge-Commit (oder beauftragt ausdrücklich ein Modell damit). Die Verfallsfrist zählt ab dem Datum des Tags. Nutzerinnen laden nur getaggte Stände, nie `main`.
 
 ## Pflege
 

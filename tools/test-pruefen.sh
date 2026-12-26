@@ -60,15 +60,20 @@ UP="$(cd "$(dirname "$0")" && pwd)/update.sh"
 if command -v git >/dev/null 2>&1; then
   O="$T/up/origin"; K="$T/up/klon mit leerzeichen"; rm -rf "$T/up"; mkdir -p "$O"
   G="git -c user.email=t@example.invalid -c user.name=Test -c commit.gpgsign=false -c tag.gpgsign=false"
-  ( cd "$O" && git init -q . && echo "kern 1" > KERN.md && echo "man 1" > MANIFEST.md && git add . && $G commit -q -m eins && git tag v1.0.0 ) >/dev/null 2>&1
+  ( cd "$O" && git init -q . && echo "kern 1" > KERN.md && echo "man 1" > MANIFEST.md && echo "lern 1" > LEARNINGS.md && mkdir tools && echo "tool 1" > tools/x.sh && echo "log 1" > CHANGELOG.md && git add . && $G commit -q -m eins && git tag v1.0.0 ) >/dev/null 2>&1
   git clone -q "$O" "$K" >/dev/null 2>&1; git -C "$K" checkout -q v1.0.0 >/dev/null 2>&1
   uprun() { out=$(bash "$UP" "$@" 2>&1 < "${UPIN:-/dev/null}"); rc=$?; }
   uprun "$K"; chk "23 update: bereits aktuell: Exit 0" "$rc" 0; echo "$out" | grep -q 'bereits auf v1.0.0'; chk "23 Meldung bereits aktuell" "$?" 0
-  ( cd "$O" && echo "kern 2" > KERN.md && git add . && $G commit -q -m zwei && git tag v1.1.0 ) >/dev/null 2>&1
+  ( cd "$O" && echo "kern 2" > KERN.md && echo "lern 2" > LEARNINGS.md && echo "tool 2" > tools/x.sh && echo "neu 2" > neu.md && echo "log 2" > CHANGELOG.md && git add . && $G commit -q -m zwei && git tag v1.1.0 ) >/dev/null 2>&1
   printf 'n\n' > "$T/in_n"; UPIN="$T/in_n" uprun "$K"; chk "24 update Eingabe n: Exit 0" "$rc" 0
   chk "24 kein Wechsel bei n" "$(git -C "$K" describe --tags --always)" v1.0.0
   echo "$out" | grep -q 'Auf v1.1.0 wechseln? \[j/N\]'; chk "24 Frage mit neuem Tag" "$?" 0
   echo "$out" | grep -q '^-kern 1'; chk "24 Diff von KERN.md gezeigt" "$?" 0
+  echo "$out" | grep -q '^+lern 2'; chk "24 Diff von LEARNINGS.md gezeigt" "$?" 0
+  echo "$out" | grep -q '^+tool 2'; chk "24 Diff von tools/ gezeigt" "$?" 0
+  echo "$out" | grep -q '^+neu 2'; chk "24 Diff neuer Dateien gezeigt" "$?" 0
+  echo "$out" | grep -q '^+log 2'; chk "24 CHANGELOG ohne Inhalt" "$?" 1
+  echo "$out" | grep -q '^CHANGELOG.md$'; chk "24 CHANGELOG als geändert genannt" "$?" 0
   UPIN=/dev/null uprun "$K"; chk "25 update leere Eingabe (EOF): kein Wechsel" "$(git -C "$K" describe --tags --always)" v1.0.0
   echo "x" >> "$K/KERN.md"; uprun -y "$K"; chk "26 lokale Änderung: Exit 1" "$rc" 1; chk "26 kein Wechsel bei lokaler Änderung" "$(git -C "$K" describe --tags --always)" v1.0.0
   git -C "$K" checkout -q -- KERN.md
