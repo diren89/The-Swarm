@@ -16,7 +16,7 @@ neu; sed -i.bak "s/^Version $V /Version 9.9.9 /" "$T/r/KERN.md"; lauf; chk "5 nu
 neu; sed -i.bak "s/Stand [0-9.]* /Stand 01.01.2020 /" "$T/r/MANIFEST.md"; lauf; chk "6 Stand passt nicht zum CHANGELOG" 1 "Stand passt nicht"
 neu; lauf --setzen 9.8.7; chk "7 Setzen ohne CHANGELOG-Eintrag bleibt FAIL" 1 "oberster Eintrag ist $V, erwartet 9.8.7"
 printf '# Changelog\n\n## 9.8.7 · %s\n' "$(date +%Y-%m-%d)" > "$T/r/CHANGELOG.md"; lauf; chk "8 mit CHANGELOG-Eintrag einheitlich" 0 "OK: Version 9.8.7"
-out=$(cat "$T/r"/*.md "$T/r"/llms.txt "$T/r"/prompts/*.md | grep -cF "$V"); rc=0; chk "9 keine alte Nummer übrig" 0 "0"
+out=$(cat "$T/r"/*.md "$T/r"/llms.txt "$T/r"/prompts/*.md | sed "s/[Ss]eit Version $V//g" | grep -cF "$V"); rc=0; chk "9 keine alte Nummer übrig (außer „seit Version“)" 0 "0"
 out=$(cat "$T/r/ANLEITUNG.md"); chk "10 feste Nummer bleibt" 0 "Seit Version 2.0.0"
 neu; lauf --setzen 3.0; chk "11 falsches Format" 2 "Format X.Y.Z"; lauf; chk "11 danach nichts geändert" 0 "OK: Version $V"
 neu; rm "$T/r/llms.txt"; lauf; chk "12 Datei fehlt" 2 "llms.txt fehlt"
