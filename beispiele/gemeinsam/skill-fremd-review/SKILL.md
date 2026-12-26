@@ -18,7 +18,7 @@ Optionales Beispiel-Skill zu „The Swarm“, **nicht erprobt**. Er ersetzt in C
 2. **Aufruf im Lesemodus**, Brief über Datei oder Standardeingabe. Beispiele (Schalter vor dem Einsatz in der Doku des Werkzeugs prüfen, sie ändern sich):
    - Aus Claude Code: `codex exec` mit schreibgeschütztem Sandbox-Modus (Schalter für Sandbox-Modus `read-only` in der Doku von `codex exec` prüfen).
    - Aus Codex: `claude -p` (nicht interaktiv) mit nur Lesewerkzeugen, z. B. über die Liste erlaubter Werkzeuge (Schalter in der Doku von `claude -p` prüfen).
-3. **Ergebnis im Format des `reviewer`**: je Befund Schwere (kritisch, hoch, mittel, niedrig), Konfidenz (hoch, mittel, niedrig) und Beleg `Datei:Zeile`; unsichere Befunde als offene Fragen; je Kriterium erfüllt / teilweise / fehlt / UNGEPRÜFT. Fordere dieses Format im Brief ausdrücklich an.
+3. **Ergebnis im Format des `reviewer`**: je Befund Schwere (kritisch, wichtig, Kleinigkeit), Konfidenz (hoch, mittel, niedrig) und Beleg `Datei:Zeile`; unsichere Befunde als offene Fragen; je Kriterium erfüllt / teilweise / fehlt / UNGEPRÜFT. Fordere dieses Format im Brief ausdrücklich an.
 4. **Bericht prüfen**: Befunde sind Behauptungen. Belege `Datei:Zeile` gegen den aktuellen Stand stichprobenartig prüfen; nur belegte Befunde übernehmen.
 5. Im Bericht nennen: welcher Aufruf lief (Befehl ohne Zugangsdaten), dass der Prüfer von einem anderen Anbieter kam und dass der Weg nicht erprobt ist.
 
