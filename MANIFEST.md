@@ -1,6 +1,6 @@
 # The Swarm · Manifest: Koordinierte Agentenarbeit
 
-Version 2.6.1 · Stand 26.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
+Version 2.7.0 · Stand 26.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Handbuch für **koordinierende Agents**: in Phasen planen, an **Subagents** verteilen, **selbst prüfen und verbessern**, lernen. Es vertieft den [Kern](KERN.md).
 
@@ -47,7 +47,7 @@ Vor der ersten Zeile Code:
 5. **Nur echte Weichen fragen:** Was allein der Nutzerin zusteht (Veröffentlichen, Downloads, Kosten, Ziel-Hardware, Gestaltung), gebündelt mit Empfehlung; alles mit sinnvollem Standard entscheiden und benennen.
 6. **Plan prüfen lassen (Stufe L):** vor dem Delegieren eine Runde Kritik (Kriterien, Reihenfolge, Pakete, Risiken) durch einen Prüfer anderer Modellfamilie (sonst unabhängig, im Plan vermerkt); Befunde übernehmen oder Ablehnung begründen.
 7. **Budget mit Marken (Stufe L):** Budget und Messquelle im Plan, Verbrauch aller Agents (Fehlendes schätzen, benennen). Bei 90 % Stand mit Hochrechnung melden; bei 100 % keine neuen kostenpflichtigen Schritte, laufende Agents ihren Schritt beenden lassen oder stoppen (lange sofort), Stand sichern, Bericht zum Fortsetzen; weiter nur mit Freigabe.
-8. **Frage-Werkzeug** nach Kern, auch für Freigaben zu Merge, Tag, Push und Löschen und für Abschlussfragen am Ende einer Antwort („Soll ich das committen und hochladen?“, „… bauen/deployen/veröffentlichen?“, „Soll ich weitermachen?“), nie als Satz im Text.
+8. **Frage-Werkzeug** nach Kern, auch für Freigaben zu Merge, Tag, Push und Löschen und für Abschlussfragen am Ende einer Antwort (auch zu Bauen, Deployen, Veröffentlichen), nie als Satz im Text.
 9. **Abnahmeprüfungen vorab:** Fähigkeits- und Regressionsprüfungen vor der Umsetzung festlegen, Ausgangswert messen, danach dieselben Prüfungen gleich ausführen, auch bei Änderungen am Regelwerk ([playbooks/benchmark.md](playbooks/benchmark.md)).
 
 Plan bei neuen Fakten sichtbar anpassen.
@@ -186,7 +186,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 ## 9. Lernschleife
 
 - **Ende jeder Aufgabe:** nur wenn etwas auffiel, ≤ 3 Zeilen in die Projektnotiz. **Nach jedem Agent-Ergebnis:** Was fehlte im Brief, was fand der Review? In die Brief-Vorlage. **Nach jeder Phase:** Retrospektive in die lokale Learnings-Datei (§10).
-- **Erst bei zwei unabhängigen Beobachtungen:** Regel ins Manifest (Version nach §10, [CHANGELOG.md](CHANGELOG.md)).
+- **Erst bei zwei unabhängigen Beobachtungen:** Regel ins Manifest (Version nach §10, [CHANGELOG.md](CHANGELOG.md)). **Unabhängig** heißt: andere Aufgabe und anderer Anlass; mehrere Läufe einer Messung oder Funde derselben Aufgabe zählen als eine. **Vor dem Beitragen** eines Learnings offene und archivierte durchsuchen; passt eines, dort die Beobachtung ergänzen statt neu anzulegen.
 
 **Retrospektive** ([playbooks/phase-retro.md](playbooks/phase-retro.md), ≤ 10 Zeilen): Ziel vs. Ergebnis, Fehler und wer sie fand, Kosten, Entscheidungen der Nutzerin, Regelvorschlag. **Learnings** sind allgemein (keine Projekt-, Personen-, Gerätedaten) und zählen **Beobachtungen**.
 
@@ -194,7 +194,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 
 - **Obergrenzen der Grundlast:** `KERN.md` ≤ 1 500, `MANIFEST.md` ≤ 6 000 Tokens (Zeichen/3,5, [tools/grundlast.sh](tools/grundlast.sh)); Überschreiten blockiert eine Version.
 - **Verdichten vor jeder Minor-Version:** Doppelungen durch Verweise ersetzen, Verwandtes zusammenlegen; Gestrichenes und Zusammengelegtes mit Begründung im CHANGELOG. Abschnittsnummern bleiben stabil, Neues kommt ans Ende des Abschnitts.
-- **Verfall:** `neu` ohne zweite Beobachtung nach 30 Tagen `verfallen`; verfallene und übernommene ins Archiv, `LEARNINGS.md` enthält nur `neu`.
+- **Verfall:** `neu` ohne zweite Beobachtung 30 Tage nach dem ersten Release, das den Eintrag enthält, `verfallen`; verfallene und übernommene ins Archiv, `LEARNINGS.md` enthält nur `neu`. Wird ein verfallener Eintrag bestätigt, kommt er mit alter Nummer als `neu` zurück.
 - **Prüfung nach dem Verdichten** und nach dem Ersetzen durch Verweise: Ein unabhängiger Prüfer vergleicht Regel für Regel alt gegen neu: Steht sie im Verweisziel wirklich, und liefert jeder Verteilungsweg das Ziel mit (manche laden nur Manifest und Learnings)? Gestrichenes oder Zusammengelegtes mit Begründung listen.
 
 ---

@@ -4,13 +4,25 @@ Jede Instanz, die nach diesem Manifest arbeitet, sammelt ihre Learnings zuerst l
 
 ## Was beitragen
 
-1. **Learning** (häufigster Fall): eine Erfahrung, die über das eigene Projekt hinaus gilt → neuer Eintrag in `LEARNINGS.md`.
+1. **Learning** (häufigster Fall): eine Erfahrung, die über das eigene Projekt hinaus gilt → neuer Eintrag in `LEARNINGS.md` (Regel) und `learnings/beobachtungen.md` (Kontext und Beobachtung).
 2. **Regel**: ein Learning, das von zwei unabhängigen Beobachtungen getragen wird → Änderung im `MANIFEST.md` (MANIFEST §9). „Klar allgemein“ ersetzt die zweite Beobachtung nicht.
 3. **Vorlage/Werkzeug**: Verbesserung an `playbooks/` oder `tools/`.
 
 ## Lokal zuerst, Teilen auf Wunsch
 
 Learnings werden zunächst lokal gesammelt, z. B. in `.agent/learnings.md` des Projekts. Ein Pull Request entsteht nur auf ausdrücklichen Wunsch der Nutzerin; ein Agent veröffentlicht nichts von sich aus (MANIFEST §10).
+
+## Vor einem neuen Learning: suchen
+
+Offene Learnings, [Beobachtungen](learnings/beobachtungen.md) und [Archiv](learnings/archiv.md) nach dem Thema durchsuchen (z. B. `grep -n -i <stichwort> LEARNINGS.md learnings/*.md`):
+
+- **Passt ein offener Eintrag:** Zahl bei `Beobachtungen` erhöhen und die neue Beobachtung kurz in `learnings/beobachtungen.md` ergänzen (`- **Zweite Beobachtung:** …`). Kein neuer Eintrag.
+- **Passt ein verfallener Eintrag:** nur bei klar unabhängiger Beobachtung mit alter Nummer unter heutigem Datum als `neu` zurückholen, die neue Beobachtung ergänzen und zählen, den Eintrag aus dem Archiv nehmen. Sonst im Archiv lassen und im Pull Request nennen.
+- **Passt ein verworfener Eintrag:** im Archiv lassen; nur zurückholen, wenn die neue Beobachtung den Grund der Verwerfung entkräftet.
+- **Passt ein übernommener Eintrag:** Die Regel gibt es schon. Nur eintragen, wenn die Beobachtung sie ergänzt oder ihr widerspricht.
+- **Passt keiner:** neuer Eintrag.
+
+**Unabhängig** ist eine Beobachtung, wenn sie aus einer anderen Aufgabe mit anderem Anlass stammt. Mehrere Läufe derselben Messung, mehrere Funde in derselben Aufgabe und mehrere Prüfer desselben Ergebnisses zählen als eine. Im Zweifel nicht hochzählen, sondern im Pull Request nennen.
 
 ## Format eines Learnings
 
@@ -22,6 +34,13 @@ Learnings werden zunächst lokal gesammelt, z. B. in `.agent/learnings.md` des P
 - **Status:** neu
 ```
 
+Lokal (z. B. `.agent/learnings.md`) steht der Eintrag so an einer Stelle. In The Swarm wird er geteilt, damit beim Einlesen nur die Regel geladen wird:
+
+- `LEARNINGS.md`: Datums-Überschrift, Titel, `Regel`, optionale Felder, `Beobachtungen`, `Status`.
+- `learnings/beobachtungen.md`: dieselbe Überschrift mit Kontext, derselbe Titel, `Beobachtung`.
+
+Die Regel muss ohne die Beobachtung verständlich sein. Danach prüfen: `python3 tools/learnings-pruefen.py`.
+
 Optional sind zwei weitere Felder, direkt vor `Beobachtungen`:
 
 ```markdown
@@ -31,9 +50,9 @@ Optional sind zwei weitere Felder, direkt vor `Beobachtungen`:
 
 Eine Gegenbeobachtung wird eingetragen, nicht übergangen, und kann den Status senken: Der Eintrag braucht dann weitere Beobachtungen, bevor er Regel werden kann, oder wird nach dem Abschnitt „Pflege“ auf `verworfen: <Grund>` gesetzt. Die Hürde für eine Regel bleibt unverändert.
 
-`Beobachtungen` zählt die unabhängigen Beobachtungen; fehlt das Feld (ältere Einträge), gilt 1. Wird ein Learning in einem anderen Zusammenhang bestätigt, steigt die Zahl, und der Eintrag nennt die neue Beobachtung kurz.
+`Beobachtungen` zählt die unabhängigen Beobachtungen; fehlt das Feld (ältere Einträge), gilt 1. Wird ein Learning in einem anderen Zusammenhang bestätigt, steigt die Zahl (siehe „Vor einem neuen Learning: suchen“).
 
-Neue Learnings unter einer Datums-Überschrift oben einfügen (`## JJJJ-MM-TT · <anonymer Kontext>`). Nummern laufen fortlaufend weiter, auch über Datumsblöcke hinweg, und Nummern im Archiv zählen mit.
+Neue Learnings unter einer Datums-Überschrift oben einfügen (`## JJJJ-MM-TT · <anonymer Kontext>`, in beiden Dateien gleich). Nummern laufen fortlaufend weiter, auch über Datumsblöcke hinweg, und Nummern im Archiv zählen mit.
 
 ## Was nicht hineingehört
 
@@ -62,11 +81,12 @@ Commits tragen als Autor nur das Konto-Pseudonym oder die noreply-Adresse des Ho
 4. Bei jeder neuen Version die [README.md](README.md) pflegen: Sie zeigt nur die aktuelle Version und verweist auf [CHANGELOG.md](CHANGELOG.md). Keine Versionstabelle in der README; Neuerungen stehen nur im Changelog.
 5. Vor dem Pull Request die Veröffentlichungsprüfung nach [playbooks/sicherheit.md](playbooks/sicherheit.md) (read-only: Arbeitsbaum und Historie, Geheimnisse, Binärdateien, Autorenangaben, Lieferkette); ein unvollständiger Scan ist kein Bestanden.
 6. Pull Request mit kurzer Begründung öffnen. Ein Mensch prüft und merged. Modelle mergen nicht selbst in `main`.
-7. **Jede Version wird getaggt:** Nach dem Merge setzt der Mensch, der merged, den Tag `v<Version>` auf den Merge-Commit (oder beauftragt ausdrücklich ein Modell damit). Nutzerinnen laden nur getaggte Stände, nie `main`.
+7. **Jede Version wird getaggt:** Nach dem Merge setzt der Mensch, der merged, den Tag `v<Version>` annotiert (`git tag -a`) auf den Merge-Commit (oder beauftragt ausdrücklich ein Modell damit). Die Verfallsfrist zählt ab dem Datum des Tags. Nutzerinnen laden nur getaggte Stände, nie `main`.
 
 ## Pflege
 
-- Übernommene Learnings bekommen den Status `übernommen §x` und ziehen ins [Archiv](learnings/archiv.md) um (wortgleich, mit Nummer und Datumsüberschrift). `LEARNINGS.md` enthält nur Einträge mit Status `neu`.
-- Ein `neu`-Eintrag ohne zweite Beobachtung wird nach 30 Tagen `verfallen` und zieht ins Archiv.
+- Übernommene Learnings bekommen den Status `übernommen §x` und ziehen ins [Archiv](learnings/archiv.md) um: beide Teile wieder in einem Eintrag, wortgleich, mit Nummer, Datumsüberschrift und Kontext. `LEARNINGS.md` enthält nur Einträge mit Status `neu`.
+- Ein `neu`-Eintrag ohne zweite Beobachtung wird 30 Tage nach dem ersten Release, das ihn enthält, `verfallen` und zieht ins Archiv. Vorher hat ihn keine Instanz geladen. Die Fristen zeigt `python3 tools/learnings-pruefen.py` (braucht die Tags im Klon).
+- `LEARNINGS.md` hat einen Richtwert von 3 000 Tokens. Darüber: verwandte Einträge zusammenlegen, Regeln kürzen.
 - Widerlegte Learnings werden nicht gelöscht, sondern auf `verworfen: <Grund>` gesetzt und ins Archiv verschoben. Auch das ist Wissen.
 - Werden es zu viele Learnings, verdichtet eine Instanz verwandte Einträge in eine Regel und verweist auf die Ursprungs-IDs.

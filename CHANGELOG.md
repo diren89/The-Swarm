@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.7.0 · 2026-12-26
+
+Minor: Lernschleife repariert. Keine Migration nötig; Tag-URLs auf `v2.7.0` umstellen.
+
+### Neu
+
+- **§9 Unabhängig definiert:** andere Aufgabe und anderer Anlass; mehrere Läufe einer Messung oder Funde derselben Aufgabe zählen als eine Beobachtung.
+- **§9 Erst suchen, dann anlegen:** Vor dem Beitragen offene und archivierte Einträge durchsuchen; passt eines, dort die Beobachtung ergänzen. Ablauf in CONTRIBUTING.
+- **§9.1 Rückkehr aus dem Archiv:** Ein verfallener Eintrag kommt mit alter Nummer als `neu` zurück, wenn er bestätigt wird.
+- `learnings/beobachtungen.md`: Kontext und Beobachtung der offenen Learnings, wortgleich aus `LEARNINGS.md` ausgelagert.
+- `tools/learnings-pruefen.py` mit Selbsttest: Vollständigkeit aller drei Dateien, doppelte und fehlende Nummern, Status, Verfallsfristen aus den Release-Tags.
+
+- CONTRIBUTING: Release-Tags sind annotiert (`git tag -a`), weil die Frist ab dem Datum des Tags zählt.
+
+### Geändert
+
+- **§9.1 Verfall:** Die 30 Tage zählen ab dem ersten Release, das den Eintrag enthält, nicht ab seinem Datum. Geladen werden nur Release-Tags; vorher konnte ein Eintrag verfallen, bevor ihn eine Instanz gelesen hatte. Der Startpunkt stand bisher nicht im Text, gerechnet wurde ab dem Datum des Eintrags; deshalb als Klarstellung mit neuen Regeln Minor.
+- **`LEARNINGS.md` lädt nur noch die Regeln:** 4 771 → 2 430 Tokens; Richtwert 3 000 (nur Warnung). Bei L-066 und L-078 ist der Wortlaut ergänzt, damit die Regel ohne die Beobachtung verständlich ist.
+
+### Verdichtung (§9.1)
+
+- §2 Punkt 8: Beispielfragen durch die Stichworte Bauen, Deployen, Veröffentlichen ersetzt; der Wortlaut der übrigen Beispiele steht im Kern „Ausgabe an den Menschen“.
+
 ## 2.6.1 · 2026-12-26
 
 Patch: Widersprüche in Vorlagen und Texten korrigiert, keine neue Regel. Tag-URLs auf `v2.6.1` umstellen.

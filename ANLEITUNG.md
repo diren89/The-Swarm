@@ -28,7 +28,8 @@ Diese Anleitung erklärt, wie du The Swarm einrichtest (global, pro Projekt, fü
 | --- | --- |
 | `KERN.md` | Der Kern (höchstens 1 500 Tokens): Vorrang, Stufen S/M/L, Grundsätze, Abnahme, Prüfschranke für Befunde, fremde Inhalte, Ausgabe an den Menschen. Wird **immer** geladen |
 | `MANIFEST.md` | Das Handbuch: Geltungsbereich und Stufen, Planung, Phasen, Effizienz, Subagents und Modellwahl, Qualität und Tokens, fünf Prüfschichten, Hardware-Anpassung, Lernschleife. Wird **ab Stufe M** gelesen |
-| `LEARNINGS.md` | Offene Erfahrungen mit Status `neu`; wird ab Stufe M gelesen |
+| `LEARNINGS.md` | Regeln der offenen Learnings mit Status `neu`; wird ab Stufe M gelesen |
+| `learnings/beobachtungen.md` | Kontext und Beobachtung zu den offenen Learnings; wird nicht geladen, nur zum Nachschlagen |
 | `learnings/archiv.md` | Archiv: Learnings mit Status `übernommen §x`, `verfallen` oder `verworfen`; wird nicht geladen, nur zum Nachschlagen |
 | `playbooks/agent-brief.md` | Vorlage für Aufträge an Subagents (Umsetzer und Prüfer) |
 | `playbooks/phase-retro.md` | Vorlage für die Retrospektive nach jeder Phase |
@@ -38,6 +39,7 @@ Diese Anleitung erklärt, wie du The Swarm einrichtest (global, pro Projekt, fü
 | `playbooks/skills.md` | Externe Skills aufnehmen, festpinnen, aktualisieren, ausblenden, schützen; eigene Skills aus bewährtem Code; Herkunft ermitteln; Skill-Katalog |
 | `tools/probe-env.sh` | Untersucht die Maschine und schreibt ein lokales Profil, ändert nichts |
 | `tools/grundlast.sh` | Prüft die Ladegröße: Kern höchstens 1 500, Manifest höchstens 6 000 Tokens |
+| `tools/learnings-pruefen.py` | Prüft die Learnings-Dateien und zeigt Verfallsfristen, ändert nichts |
 | `tools/update.sh` | Aktualisiert den lokalen Klon auf den neuesten Tag, zeigt vorher den Diff |
 | `tools/skills-status.sh` | Listet installierte Skills mit Herkunft, Beschreibungs-Tokens und Hash-Abgleich, ändert nichts |
 | `CONTRIBUTING.md` | Regeln für Beiträge |
@@ -58,7 +60,7 @@ Diese Anleitung erklärt, wie du The Swarm einrichtest (global, pro Projekt, fü
 
 Du hast zwei Wege, die sich kombinieren lassen:
 
-- **Online-Verweis (Variante A):** Die Anweisungsdatei nennt die Raw-URLs eines **festen Tags** (`v2.6.1`, nie `main`), und der Agent liest den Kern und ab Stufe M das Manifest dort. Das braucht kein Klonen, setzt aber einen Agent mit Webzugriff voraus. Die Version ändert sich erst, wenn du den Tag im Absatz änderst.
+- **Online-Verweis (Variante A):** Die Anweisungsdatei nennt die Raw-URLs eines **festen Tags** (`v2.7.0`, nie `main`), und der Agent liest den Kern und ab Stufe M das Manifest dort. Das braucht kein Klonen, setzt aber einen Agent mit Webzugriff voraus. Die Version ändert sich erst, wenn du den Tag im Absatz änderst.
 - **Lokaler Klon (Variante B):** Das Repo liegt auf der Platte, auf dem neuesten Tag ausgecheckt. Das funktioniert offline und ist schnell; du aktualisierst bewusst mit `bash ~/.the-swarm/tools/update.sh`.
 
 **Empfehlung:** global mit lokalem Klon (3.1 B), damit The Swarm in jedem Projekt geladen wird, ohne dass der Agent erst etwas abrufen muss.
@@ -70,7 +72,7 @@ Du hast zwei Wege, die sich kombinieren lassen:
 Am schnellsten geht es, wenn der Agent selbst einrichtet. Öffne eine neue Sitzung in deinem Werkzeug und schreib:
 
 ```text
-Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/prompts/import.md und folge dem Prompt darin.
+Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/prompts/import.md und folge dem Prompt darin.
 ```
 
 So arbeitet der Agent den Prompt ab:
@@ -93,9 +95,9 @@ Datei `~/.claude/CLAUDE.md` anlegen oder ergänzen:
 
 ```markdown
 ## Arbeitsweise (Default für alle Code-Projekte)
-Bei jeder Arbeit an Code gilt „The Swarm“ v2.6.1:
-Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md lesen. Ab Stufe M zusätzlich
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
+Bei jeder Arbeit an Code gilt „The Swarm“ v2.7.0:
+Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/KERN.md lesen. Ab Stufe M zusätzlich
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
 Vorrang: Sicherheit und Rechte im Werkzeug > meine Anweisungen > Projektregeln > Skill > Manifest.
 Learnings lokal in .agent/learnings.md des Projekts sammeln; Pull Request nur auf meinen ausdrücklichen Wunsch.
 ```
@@ -162,9 +164,9 @@ Grenzen: Copilot nimmt die Rollen nacheinander ein und ist kein unabhängiger Pr
 Lade `KERN.md` und stelle ihn in den System-Prompt; ab Stufe M kommen `MANIFEST.md` und die Einträge aus `LEARNINGS.md` dazu. Immer vom festen Tag, nie von `main`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md -o KERN.md
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/MANIFEST.md -o MANIFEST.md
-curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/LEARNINGS.md -o LEARNINGS.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/KERN.md -o KERN.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/MANIFEST.md -o MANIFEST.md
+curl -fsSL https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/LEARNINGS.md -o LEARNINGS.md
 ```
 
 ```text
@@ -286,13 +288,13 @@ The Swarm wächst durch Erfahrungen, aber nichts wird automatisch veröffentlich
 
 1. **Lokal sammeln:** Der Agent hält Learnings in `.agent/learnings.md` des Projekts fest, im Format von `CONTRIBUTING.md` (Kontext, Beobachtung, Regel, Beobachtungen, Status `neu`). Das ist alles, was er von sich aus tut.
 2. **Teilen nur auf Wunsch:** Willst du ein Learning beitragen, sagst du es ausdrücklich, zum Beispiel: „Erstelle einen Pull Request mit den Learnings dieser Sitzung für The Swarm.“ Ohne dieses Wort entsteht kein Pull Request.
-3. **Von Hand:** Repo forken oder neuen Zweig anlegen (`git switch -c learnings/$(date +%Y-%m-%d)-<thema>`), Einträge oben in `LEARNINGS.md` ergänzen, committen und per `gh pr create --fill` einen Pull Request öffnen. Nicht im Klon unter `~/.the-swarm` arbeiten, dort sollen keine lokalen Änderungen liegen.
+3. **Von Hand:** Repo forken oder neuen Zweig anlegen (`git switch -c learnings/$(date +%Y-%m-%d)-<thema>`), erst nach passenden Einträgen suchen, dann oben in `LEARNINGS.md` und `learnings/beobachtungen.md` ergänzen (`CONTRIBUTING.md`), committen und per `gh pr create --fill` einen Pull Request öffnen. Nicht im Klon unter `~/.the-swarm` arbeiten, dort sollen keine lokalen Änderungen liegen.
 
 **Regeln für Beiträge:**
 
 - Anonym und allgemein: keine Namen, Projekte, Pfade, Gerätekennungen, Hardware-Beispiele oder Geheimnisse. Commits tragen nur das Konto-Pseudonym oder die noreply-Adresse des Hosting-Dienstes.
 - Ein Mensch prüft und merged. Modelle mergen nicht selbst in `main`.
-- Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen. Ein `neu`-Learning ohne zweite Beobachtung verfällt nach 30 Tagen und wandert ins Archiv `learnings/archiv.md`.
+- Eine Regel entsteht erst bei zwei unabhängigen Beobachtungen. Ein `neu`-Learning ohne zweite Beobachtung verfällt 30 Tage nach dem ersten Release, das es enthält, und wandert ins Archiv `learnings/archiv.md`. Wird es später bestätigt, kommt es zurück.
 - Wird eine Regel übernommen, steigt die Version, und der Changelog bekommt einen Eintrag.
 
 ---
@@ -311,11 +313,11 @@ The Swarm wächst durch Erfahrungen, aber nichts wird automatisch veröffentlich
   Das Skript holt die Tags, zeigt die neue Version und den Diff zu `KERN.md` und `MANIFEST.md` und wechselt erst nach deiner Bestätigung. Die Option `-y` überspringt die Bestätigung und ist nur für Skripte gedacht.
 - **Online** gilt die Tag-URL; ein Update ist der bewusste Wechsel des Tags im Absatz der Anweisungsdatei:
   ```text
-  https://raw.githubusercontent.com/diren89/The-Swarm/v2.6.1/KERN.md
+  https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/KERN.md
   ```
 - **Festpinnen,** wenn ein Team eine feste Fassung will: auf einen Tag auschecken und `update.sh` nicht ausführen:
   ```bash
-  git -C ~/.the-swarm checkout v2.6.1
+  git -C ~/.the-swarm checkout v2.7.0
   ```
 - **Warnung:** Wer im Repo mergen darf, steuert sonst alle Agents, die von `main` laden. Darum lädt The Swarm nur getaggte Stände.
 - **Externe Skills** gleich behandeln: per Lock-Datei auf Commit und Hash festpinnen, Updates nur nach Diff und Freigabe, selten gebrauchte ausblenden und im Skill-Katalog führen ([playbooks/skills.md](playbooks/skills.md)). Stand prüfen mit `bash ~/.the-swarm/tools/skills-status.sh` (ändert nichts).
