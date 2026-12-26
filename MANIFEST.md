@@ -186,7 +186,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 ## 9. Lernschleife
 
 - **Ende jeder Aufgabe:** nur wenn etwas auffiel, ≤ 3 Zeilen in die Projektnotiz. **Nach jedem Agent-Ergebnis:** Was fehlte im Brief, was fand der Review? In die Brief-Vorlage. **Nach jeder Phase:** Retrospektive in die lokale Learnings-Datei (§10).
-- **Erst bei zwei unabhängigen Beobachtungen:** Regel ins Manifest (Version nach §10, [CHANGELOG.md](CHANGELOG.md)). **Unabhängig** heißt: andere Aufgabe und anderer Anlass; mehrere Läufe einer Messung oder Funde derselben Aufgabe zählen als eine. **Vor jedem neuen Learning** offene und archivierte durchsuchen; passt eines, dort die Beobachtung ergänzen statt neu anzulegen.
+- **Erst bei zwei unabhängigen Beobachtungen:** Regel ins Manifest (Version nach §10, [CHANGELOG.md](CHANGELOG.md)). **Unabhängig** heißt: andere Aufgabe und anderer Anlass; mehrere Läufe einer Messung oder Funde derselben Aufgabe zählen als eine. **Vor dem Beitragen** eines Learnings offene und archivierte durchsuchen; passt eines, dort die Beobachtung ergänzen statt neu anzulegen.
 
 **Retrospektive** ([playbooks/phase-retro.md](playbooks/phase-retro.md), ≤ 10 Zeilen): Ziel vs. Ergebnis, Fehler und wer sie fand, Kosten, Entscheidungen der Nutzerin, Regelvorschlag. **Learnings** sind allgemein (keine Projekt-, Personen-, Gerätedaten) und zählen **Beobachtungen**.
 

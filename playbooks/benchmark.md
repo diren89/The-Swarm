@@ -118,7 +118,7 @@ Rohdaten je Lauf (eine Zeile je Lauf):
 
 ## Ergebnis zurückgeben
 
-Das Ergebnis wird ein Learning in [LEARNINGS.md](../LEARNINGS.md), anonym und allgemein (keine Repo-, Firmen- oder Personennamen), mit **Beobachtungen** = 1: Ein Benchmark ist eine Beobachtung, egal wie viele Läufe er hat. Die Zahl der Läufe steht im Text der Beobachtung.
+Das Ergebnis wird ein Learning, zuerst lokal. Beim Beitragen gelten Suche und Aufteilung auf zwei Dateien nach [CONTRIBUTING](../CONTRIBUTING.md). Es ist anonym und allgemein (keine Repo-, Firmen- oder Personennamen), mit **Beobachtungen** = 1: Ein Benchmark ist eine Beobachtung, egal wie viele Läufe er hat. Die Zahl der Läufe steht im Text der Beobachtung.
 
 ```markdown
 ### L-<nächste Nummer> · <Titel, höchstens 6 Wörter>

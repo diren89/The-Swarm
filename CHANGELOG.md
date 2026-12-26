@@ -7,15 +7,17 @@ Minor: Lernschleife repariert. Keine Migration nötig; Tag-URLs auf `v2.7.0` ums
 ### Neu
 
 - **§9 Unabhängig definiert:** andere Aufgabe und anderer Anlass; mehrere Läufe einer Messung oder Funde derselben Aufgabe zählen als eine Beobachtung.
-- **§9 Erst suchen, dann anlegen:** Vor jedem neuen Learning offene und archivierte Einträge durchsuchen; passt eines, dort die Beobachtung ergänzen. Ablauf in CONTRIBUTING.
+- **§9 Erst suchen, dann anlegen:** Vor dem Beitragen offene und archivierte Einträge durchsuchen; passt eines, dort die Beobachtung ergänzen. Ablauf in CONTRIBUTING.
 - **§9.1 Rückkehr aus dem Archiv:** Ein verfallener Eintrag kommt mit alter Nummer als `neu` zurück, wenn er bestätigt wird.
 - `learnings/beobachtungen.md`: Kontext und Beobachtung der offenen Learnings, wortgleich aus `LEARNINGS.md` ausgelagert.
-- `tools/learnings-pruefen.py` mit Selbsttest: Vollständigkeit beider Dateien, doppelte Nummern, Status, Verfallsfristen aus den Release-Tags.
+- `tools/learnings-pruefen.py` mit Selbsttest: Vollständigkeit aller drei Dateien, doppelte und fehlende Nummern, Status, Verfallsfristen aus den Release-Tags.
+
+- CONTRIBUTING: Release-Tags sind annotiert (`git tag -a`), weil die Frist ab dem Datum des Tags zählt.
 
 ### Geändert
 
-- **§9.1 Verfall:** Die 30 Tage zählen ab dem ersten Release, das den Eintrag enthält, nicht ab seinem Datum. Geladen werden nur Release-Tags; vorher konnte ein Eintrag verfallen, bevor ihn eine Instanz gelesen hatte. Der Startpunkt war bisher nicht festgelegt, deshalb Minor und nicht Major.
-- **`LEARNINGS.md` lädt nur noch die Regeln:** 4 771 → 2 402 Tokens; Richtwert 3 000 (nur Warnung). Fehlende Angaben bei `Beobachtungen` sind als 1 ergänzt.
+- **§9.1 Verfall:** Die 30 Tage zählen ab dem ersten Release, das den Eintrag enthält, nicht ab seinem Datum. Geladen werden nur Release-Tags; vorher konnte ein Eintrag verfallen, bevor ihn eine Instanz gelesen hatte. Der Startpunkt stand bisher nicht im Text, gerechnet wurde ab dem Datum des Eintrags; deshalb als Klarstellung mit neuen Regeln Minor.
+- **`LEARNINGS.md` lädt nur noch die Regeln:** 4 771 → 2 430 Tokens; Richtwert 3 000 (nur Warnung). Bei L-066 und L-078 ist der Wortlaut ergänzt, damit die Regel ohne die Beobachtung verständlich ist.
 
 ### Verdichtung (§9.1)
 

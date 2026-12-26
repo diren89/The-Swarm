@@ -50,7 +50,7 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 
 ### L-078 · Kostenregeln an Gesamtkosten messen
 - **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
-- **Widerspruch:** Die Steigerung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet.
+- **Widerspruch:** Der Anstieg der Gesamtkosten in der Messung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet.
 - **Beobachtungen:** 1
 - **Status:** neu (ergänzt L-046)
 
@@ -109,7 +109,7 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 - **Status:** neu
 
 ### L-066 · Verwaiste Lock-Datei im Arbeitsordner
-- **Regel:** Statusskripte nur im Projektordner starten oder die Lock-Datei ausdrücklich angeben; verwaiste Locks im Benutzerordner entfernen. Lock-Format und -Version vor dem Hash-Vergleich prüfen.
+- **Regel:** Statusskripte für Agent-Skills, die eine Lock-Datei (gepinnte Skill-Stände) lesen, nur im Projektordner starten oder die Lock-Datei ausdrücklich angeben; verwaiste Locks im Benutzerordner entfernen. Lock-Format und -Version vor dem Hash-Vergleich prüfen.
 - **Beobachtungen:** 1
 - **Status:** neu
 

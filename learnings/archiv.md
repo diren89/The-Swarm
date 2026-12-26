@@ -4,7 +4,7 @@ Abgeschlossene Learnings aus [LEARNINGS.md](../LEARNINGS.md), wortgleich mit Num
 
 Bedeutung der Status:
 - `übernommen §x`: als Regel im Manifest aufgegangen (Abschnitt `§x`).
-- `verfallen`: `neu` blieb 30 Tage ohne zweite Beobachtung.
+- `verfallen`: 30 Tage nach dem ersten Release mit dem Eintrag ohne zweite Beobachtung. Wird er später bestätigt, kommt er mit alter Nummer als `neu` zurück (CONTRIBUTING, „Vor einem neuen Learning: suchen“).
 - `verworfen: <Grund>`: widerlegt; bleibt als Wissen erhalten.
 
 Einträge ziehen hierher um, sobald sich ihr Status von `neu` ändert (CONTRIBUTING, Abschnitt Pflege).

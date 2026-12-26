@@ -2,8 +2,8 @@
 """Prüft die Learnings-Dateien und nennt die Verfallsfristen (nur lesend, nur Standardbibliothek).
 
 Aufruf:  python3 tools/learnings-pruefen.py [WURZEL]      (Standard: Ordner über tools/)
-Prüft:   LEARNINGS.md und learnings/beobachtungen.md haben dieselben Nummern und Titel; jede Nummer gibt es nur einmal,
-         auch gegenüber learnings/archiv.md; Pflichtfelder; offen nur Status `neu`, im Archiv nie `neu`.
+Prüft:   LEARNINGS.md und learnings/beobachtungen.md haben dieselben Nummern, Titel und Datumsköpfe; jede Nummer gibt es
+         genau einmal, auch gegenüber learnings/archiv.md, ohne Lücke ab L-001; Pflichtfelder; offen nur Status `neu`, im Archiv nie `neu`.
 Frist:   30 Tage ab dem ersten Release-Tag, dessen LEARNINGS.md den Eintrag enthält (MANIFEST §9.1), nur bei einer
          Beobachtung. Ohne Tags im Klon (`git fetch --tags`) ist die Frist ungeprüft.
 Exit:    0 = in Ordnung (WARN möglich), 1 = Fehler, 2 = Datei fehlt.
@@ -30,17 +30,19 @@ def lesen(name):
 
 
 def eintraege(name, text):
-    """{Nummer: (Titel, {Feld: Wert})}; doppelte Nummern sind ein Fehler."""
-    out = {}
+    """{Nummer: (Titel, {Feld: Wert}, Datumskopf)}; doppelte Nummern sind ein Fehler."""
+    out, kopf = {}, ""
     for block in re.split(r"(?m)^(?=#{2,3} )", text):
-        m = re.match(r"### (L-\d+) · (.+)", block)
+        m = re.match(r"### (L-\d{3,}) · (.+)", block)
+        if block.startswith("## "):
+            kopf = block.splitlines()[0].strip()
         if not m:
             if block.startswith("### "):
                 fehler.append(f"{name}: Überschrift nicht lesbar: {block.splitlines()[0]}")
             continue
         if m[1] in out:
             fehler.append(f"{name}: {m[1]} doppelt")
-        out[m[1]] = (m[2].strip(), dict(re.findall(r"(?m)^- \*\*(.+?):\*\* *(.*)$", block)))
+        out[m[1]] = (m[2].strip(), dict(re.findall(r"(?m)^- \*\*(.+?):\*\* *(.*)$", block)), kopf)
     return out
 
 
@@ -58,21 +60,31 @@ for n in sorted(offen.keys() ^ belege.keys()):
     fehler.append(f"{n} fehlt in {'beobachtungen.md' if n in offen else 'LEARNINGS.md'}")
 for n in sorted((offen.keys() | belege.keys()) & archiv.keys()):
     fehler.append(f"{n} steht offen und im Archiv")
-for n, (titel, felder) in offen.items():
+nummern = {int(n[2:]) for n in offen.keys() | belege.keys() | archiv.keys()}
+if not nummern:
+    fehler.append("keine Einträge gefunden")
+for i in sorted(set(range(1, max(nummern, default=0) + 1)) - nummern):
+    fehler.append(f"L-{i:03d} fehlt in allen Dateien")
+for n, (titel, felder, kopf) in offen.items():
     if n in belege and belege[n][0] != titel:
         fehler.append(f"{n}: Titel weichen ab")
+    if n in belege and belege[n][2] != kopf:
+        fehler.append(f"{n}: Datumsköpfe weichen ab")
     if not felder.get("Regel"):
         fehler.append(f"{n}: Regel fehlt")
     if not re.match(r"[1-9]", felder.get("Beobachtungen", "")):
         fehler.append(f"{n}: Beobachtungen ohne Zahl")
-    if not re.match(r"neu\b", felder.get("Status", "")):
+    if not re.fullmatch(r"neu( \(.+\))?", felder.get("Status", "").strip()):
         fehler.append(f"{n}: Status ist nicht neu")
     if "Beobachtung" in felder:
         fehler.append(f"{n}: Beobachtung gehört nach beobachtungen.md")
-for n, (_, felder) in belege.items():
+for n, (_, felder, _) in belege.items():
     if not felder.get("Beobachtung"):
         fehler.append(f"{n}: Beobachtung fehlt")
-for n, (_, felder) in archiv.items():
+for n, (_, felder, _) in archiv.items():
+    for feld in ("Beobachtung", "Regel"):
+        if not felder.get(feld):
+            fehler.append(f"{n}: {feld} fehlt im Archiv")
     if not re.match(r"übernommen §|verfallen|verworfen: ", felder.get("Status", "")):
         fehler.append(f"{n}: Status im Archiv ungültig")
 
@@ -89,7 +101,7 @@ for n in sorted(offen):
     elif not erster:
         continue
     elif n not in erster:
-        print(f"INFO {n} noch in keinem Release, Frist läuft nicht")
+        print(f"INFO {n} in keinem Release-Tag dieses Klons, Frist läuft nicht")
     else:
         ref, tag = erster[n]
         ende = tag + datetime.timedelta(days=TAGE)
