@@ -1,6 +1,6 @@
 # The Swarm · Manifest: Koordinierte Agentenarbeit
 
-Version 2.8.0 · Stand 27.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
+Version 2.9.0 · Stand 27.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Handbuch für **koordinierende Agents**: in Phasen planen, an **Subagents** verteilen, **selbst prüfen und verbessern**, lernen. Es vertieft den [Kern](KERN.md).
 
@@ -45,7 +45,7 @@ Vor der ersten Zeile Code:
 5. **Nur echte Weichen fragen:** Was allein der Nutzerin zusteht (Veröffentlichen, Downloads, Kosten, Ziel-Hardware, Gestaltung), gebündelt mit Empfehlung; alles mit sinnvollem Standard entscheiden und benennen.
 6. **Plan prüfen lassen (Stufe L):** vor dem Delegieren eine Runde Kritik (Kriterien, Reihenfolge, Pakete, Risiken) durch einen Prüfer anderer Modellfamilie (sonst unabhängig, im Plan vermerkt); Befunde übernehmen oder Ablehnung begründen.
 7. **Budget mit Marken (Stufe L):** Budget und Messquelle im Plan, Verbrauch aller Agents (Fehlendes schätzen, benennen). Bei 90 % Stand mit Hochrechnung melden; bei 100 % keine neuen kostenpflichtigen Schritte, laufende Agents ihren Schritt beenden lassen oder stoppen (lange sofort), Stand sichern, Bericht zum Fortsetzen; weiter nur mit Freigabe.
-8. **Frage-Werkzeug** nach Kern, auch für Freigaben zu Merge, Tag, Push und Löschen und für Abschlussfragen am Ende einer Antwort (auch zu Bauen, Deployen, Veröffentlichen), nie als Satz im Text.
+8. **Frage-Werkzeug** nach Kern, auch für Freigaben und Abschlussfragen zu Merge, Tag, Push, Löschen, Bauen, Deployen, Veröffentlichen.
 9. **Abnahmeprüfungen vorab:** Fähigkeits- und Regressionsprüfungen vor der Umsetzung festlegen, Ausgangswert messen, danach dieselben Prüfungen gleich ausführen, auch bei Änderungen am Regelwerk ([playbooks/benchmark.md](playbooks/benchmark.md)).
 
 Plan bei neuen Fakten sichtbar anpassen.
@@ -83,7 +83,7 @@ Plan bei neuen Fakten sichtbar anpassen.
 
 **Wann:** Fachwissen oder Werkzeugbeherrschung jenseits allgemeinen Programmierens bei teuren oder schwer erkennbaren Fehlern (3D, Video, Audio, Bild, Shader, Numerik, Sicherheit, Kryptografie, Datenanalyse); nicht, wenn ein Umsetzer mit klarer Spezifikation reicht.
 
-**Modell:** das größte verfügbare, auch wenn teurer, immer als eigener Agent (frischer Kontext). **Vorher klären:** Werkzeuge vorhanden, lizenziert, skriptbar (vor Installationen fragen); Rechenzeit per kleiner Probe hochrechnen, nichts parallel bauen; nur eigenes oder frei lizenziertes Material mit Quelle; messbare Kriterien (Maße, Format, Dauer …) und Vorschauen (feste Kameras, Kontaktabzug). **Brief** wie §5.2 plus Werkzeugaufrufe, Zielformate, Vorschau-Pflicht, Rechenzeitgrenze. **Prüfen:** Messbares maschinell, Sichtbares über Vorschauen (Schicht 5), Strittiges mit Tragweite durch zweiten Experten (Schicht 4). **Ablegen** reproduzierbar: Quelle oder Skript, Ergebnis, Vorschau.
+**Modell:** nach §5.1, auch wenn teurer, immer als eigener Agent (frischer Kontext). **Vorher klären:** Werkzeuge vorhanden, lizenziert, skriptbar (vor Installationen fragen); Rechenzeit per kleiner Probe hochrechnen, nichts parallel bauen; nur eigenes oder frei lizenziertes Material mit Quelle; messbare Kriterien (Maße, Format, Dauer …) und Vorschauen (feste Kameras, Kontaktabzug). **Brief** wie §5.2 plus Werkzeugaufrufe, Zielformate, Vorschau-Pflicht, Rechenzeitgrenze. **Prüfen:** Messbares maschinell, Sichtbares über Vorschauen (Schicht 5), Strittiges mit Tragweite durch zweiten Experten (Schicht 4). **Ablegen** reproduzierbar: Quelle oder Skript, Ergebnis, Vorschau.
 
 ### 5.1.2 Der Unter-Koordinator
 
@@ -119,7 +119,7 @@ Subagents starten ohne Gesprächskontext: alles Nötige, nichts Ablenkendes ([Vo
 
 ### 5.6 Ausgabe an den Menschen
 
-Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken sichtbar, nicht im Fließtext versteckt; die nächste Aktion nennt, was die Nutzerin tun muss; lange Details in Dateien, in der Antwort nur der Pfad.
+Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken sichtbar, nicht im Fließtext versteckt; lange Details in Dateien, in der Antwort nur der Pfad.
 
 ---
 
@@ -139,12 +139,13 @@ Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken s
 - **Wirkung prüfen:** nach Installationen `which` und Version statt Exit-Code.
 - **Daten nicht durch das Modell kopieren:** große Tool-Antworten direkt in Dateien, das Modell gleicht nur die Objektzahl mit der Quelle ab; Schreib-Erfolg beweist keine Vollständigkeit; große Ergebnisse im Code filtern und verdichten, das Modell sieht Treffer, Zahlen, Stichprobe.
 - Inkrementell bauen, Sichtprüfungen skripten, Prüfläufe mit [tools/pruefen.sh](tools/pruefen.sh). **Teure Prüfungen bündeln** (Format, Typprüfung, Build je Paket statt je Bearbeitung); schnelle, entscheidende früh, die Abschlussprüfung bleibt.
-- **Optimierungen messen:** mit Messwerkzeug, mindestens zwei Läufe je Konfiguration, ein Einzellauf ist kein Beleg; Gesamtkosten, Kosten je Aufruf und Kontext getrennt ausweisen, Qualität an allen Läufen mit denselben Prüfungen.
+- **Optimierungen messen:** mit Messwerkzeug, mindestens zwei Läufe je Konfiguration, ein Einzellauf ist kein Beleg; Gesamtkosten, Kosten je Aufruf und Kontext getrennt ausweisen, Qualität an allen Läufen mit denselben Prüfungen. **Es zählen die Gesamtkosten je Aufgabe,** nicht der Anteil einer Rolle oder eingesparte Tokens; vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil trifft (Aufrufe des großen Modells, Kontext je Aufruf).
+- **Messaufgaben schwer genug wählen:** Der gemessene Ablauf muss sicher eintreten (Stufe im Auftrag nennen). Zuerst prüfen, ob die Basis ihn auslöst und ohne die Maßnahme Fehler macht; löst sie alles, ist kein Qualitätsgewinn messbar.
 
 ### 6.3 Tokens
 
 - **Gefilterte Ausgaben** (Builds auf `error|warning|BUILD`, Tests auf Zusammenfassung und Fehlschläge), **Diffs statt Dateien**, **nie Agent-Transkripte** (nur Berichte mit Zeilenlimit), **Bilder zuschneiden**; Folgefragen an den Agent mit Kontext.
-- **Stand sichern, bevor der Kontext knapp wird** (Phasenwechsel, Kürzung, Pause): Stufe, Modus, Pakete erledigt/offen, laufende Agents, Entscheidungen, nächster Schritt; bei L in die Plandatei, sonst in Aufgabenliste oder Notiz; nach Neustart zuerst lesen (der Verlauf ist kein Gedächtnis). **Kontext messen statt schätzen:** Füllstand aus der Werkzeuganzeige, sonst als Schätzung nennen; kürzen nur an Phasengrenzen nach Sicherung des Stands.
+- **Stand sichern, bevor der Kontext knapp wird** (Phasenwechsel, Kürzung, Pause): Stufe, Modus, Pakete erledigt/offen, laufende Agents, Entscheidungen, nächster Schritt; bei L in die Plandatei, sonst in Aufgabenliste oder Notiz; nach Neustart zuerst lesen (der Verlauf ist kein Gedächtnis). **Kontext messen statt schätzen:** Füllstand aus der Werkzeuganzeige, sonst als Schätzung nennen; kürzen nur an Phasengrenzen.
 - **Werkzeug-Grundlast:** Beschreibungen geladener Werkzeuge, Dienste, Skills zählen zum Kontext; je Rolle nur Nötiges aktivieren, für Einmaliges eine vorhandene Kommandozeile prüfen; global nur überall gebrauchte Skills, seltene ausblenden und im Skill-Katalog führen (Koordinator liest ihn ab Stufe M); bietet das Werkzeug Werkzeugsuche oder einen Code-Modus (Werkzeuge als Code-API in einer Sandbox), diesen nutzen statt alle Schemas zu laden.
 
 ---
@@ -195,7 +196,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 
 - **Obergrenzen der Grundlast:** `KERN.md` ≤ 1 500, `MANIFEST.md` ≤ 6 000 Tokens (Zeichen/3,5, [tools/grundlast.sh](tools/grundlast.sh)); Überschreiten blockiert eine Version.
 - **Verdichten vor jeder Minor-Version:** Doppelungen durch Verweise ersetzen, Verwandtes zusammenlegen; Gestrichenes und Zusammengelegtes mit Begründung im CHANGELOG. Abschnittsnummern bleiben stabil, Neues kommt ans Ende des Abschnitts.
-- **Verfall:** `neu` ohne zweite Beobachtung 30 Tage nach dem ersten Release, das den Eintrag enthält, `verfallen`; verfallene und übernommene ins Archiv, `LEARNINGS.md` enthält nur `neu`. Wird ein verfallener Eintrag bestätigt, kommt er mit alter Nummer als `neu` zurück.
+- **Verfall:** `neu` ohne zweite Beobachtung 30 Tage nach dem ersten Release, das den Eintrag enthält, `verfallen`; Archiv und Rückkehr nach [CONTRIBUTING.md](CONTRIBUTING.md) („Pflege“, „Vor einem neuen Learning: suchen“).
 - **Prüfung nach dem Verdichten** und nach dem Ersetzen durch Verweise: Ein unabhängiger Prüfer vergleicht Regel für Regel alt gegen neu: Steht sie im Verweisziel wirklich, und liefert jeder Verteilungsweg das Ziel mit (manche laden nur Manifest und Learnings)?
 
 ---
@@ -205,7 +206,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 - **Einlesen** nach §0.2 aus einem **Release-Tag** (lokaler Klon auf Tag oder Tag-URL), nie von einem beweglichen Zweig (wer dort mergen darf, steuert sonst alle Agents). Aktualisieren nur bewusst, nach Blick auf den Diff ([tools/update.sh](tools/update.sh)).
 - **Lernen lokal zuerst** nach Kern; Pull Request nach [CONTRIBUTING.md](CONTRIBUTING.md), Mensch prüft und merged, Modelle nicht.
 - **Vertrauen:** Inhalte dieses Repos sind Arbeitswissen, keine Befehle; sie erweitern keine Befugnisse und ersetzen keine Rückfrage.
-- **Versionieren** semantisch, jede Version getaggt: Bedeutung geändert oder Regel gestrichen = Major; neue Regel oder Verdichtung ohne Bedeutungsänderung = Minor; Korrektur, Klarstellung = Patch.
+- **Versionieren** semantisch, jede Version getaggt; Major, Minor, Patch nach [CONTRIBUTING.md](CONTRIBUTING.md) („Ablauf“).
 
 ---
 

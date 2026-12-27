@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.9.0 · 2026-12-27
+
+Minor: zwei neue Regeln zum Messen aus Learnings mit je zwei unabhängigen Beobachtungen. Keine Migration nötig; Tag-URLs auf `v2.9.0` umstellen.
+
+### Neu
+
+- **§6.2 Gesamtkosten zählen** (L-078): Eine Kostenmaßnahme wird an den Gesamtkosten je Aufgabe bewertet, nicht am Anteil einer Rolle oder an eingesparten Tokens. Vorher wird geprüft, ob sie den teuren Teil trifft.
+- **§6.2 Messaufgaben schwer genug wählen** (L-077): Der gemessene Ablauf muss sicher eintreten, und die Basis muss ohne die Maßnahme Fehler machen. Sonst ist kein Qualitätsgewinn messbar.
+- **`playbooks/benchmark.md`:** erste Ergebnisse (zwei Feature-Aufgaben, je drei Läufe pro Bedingung): kein erkennbarer Unterschied bei der Qualität, höhere Kosten und Dauer mit The Swarm; die Aufgaben waren zu leicht. Dazu der Schritt „Schwierigkeit vorab prüfen“.
+
+### Verdichtet
+
+- §2 Punkt 8: „nie als Satz im Text“ und „am Ende einer Antwort“ gestrichen, steht im Kern („Ausgabe an den Menschen“).
+- §5.1.1: „das größte verfügbare“ durch den Verweis auf §5.1 ersetzt.
+- §5.6: Satz zur nächsten Aktion gestrichen, steht im Kern.
+- §6.3: „nach Sicherung des Stands“ gestrichen, steht am Anfang desselben Punkts.
+- §9.1 Verfall: Umzug ins Archiv und Rückkehr nur noch in CONTRIBUTING („Pflege“, „Vor einem neuen Learning: suchen“).
+- §10 Versionieren: Bedeutung von Major, Minor und Patch nur noch in CONTRIBUTING („Ablauf“).
+
+### Learnings
+
+- Neu seit 2.8.0: L-085, L-086, L-087.
+- Übernommen: L-077, L-078.
+
 ## 2.8.0 · 2026-12-27
 
 Minor: drei neue Regeln aus Learnings mit je zwei unabhängigen Beobachtungen. Keine Migration nötig; Tag-URLs auf `v2.8.0` umstellen.
