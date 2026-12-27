@@ -67,17 +67,6 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 - **Beobachtungen:** 1
 - **Status:** neu
 
-### L-077 · Messaufgaben mit fester Stufe
-- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst und ob sie ohne die Maßnahme Fehler macht; löst sie alles, kann die Messung keinen Qualitätsgewinn zeigen.
-- **Beobachtungen:** 2
-- **Status:** neu
-
-### L-078 · Kostenregeln an Gesamtkosten messen
-- **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle oder an eingesparten Tokens. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
-- **Widerspruch:** Der Anstieg der Gesamtkosten in der Messung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet. In der fremden Messung sank bei Aufgaben mit sehr großen Ausgaben auch der Gesamtpreis.
-- **Beobachtungen:** 2 (zweite: fremde, veröffentlichte Messung)
-- **Status:** neu (ergänzt L-046)
-
 ### L-079 · Prüfer ohne Laufrecht meldet Unprüfbares
 - **Regel:** Vor dem Prüfauftrag klären, ob der Prüfer die verlangten Befehle ausführen darf; sonst Belege aus eigenen Läufen mitgeben oder die Rechte mit der Nutzerin klären, ohne Sperren zu umgehen. Gesperrte Läufe meldet der Prüfer als „ungeprüft“ mit Grund.
 - **Beobachtungen:** 1

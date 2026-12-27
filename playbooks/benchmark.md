@@ -25,12 +25,13 @@ Gilt für jede Änderung, die an einer Messung oder einem Vergleich hängt, auch
   - **B · mit The Swarm:** Kern immer, Manifest ab Stufe M, Learnings nur `neu`, festgepinnter Tag `v<VERSION>`.
 - **Gleiche Startbedingungen:** dasselbe Modell und dieselbe Einstellung (Denktiefe, Rechte, Werkzeuge) in beiden Bedingungen, derselbe Commit, sauberer Arbeitsbaum, frische Sitzung ohne Vorwissen, kein Zugriff auf frühere Läufe. Modell und Version des Werkzeugs vorab notieren.
 - **Reihenfolge:** je Aufgabe mindestens drei Läufe pro Bedingung, abwechselnd (A, B, A, B, A, B), damit Tageszeit und Last nicht eine Bedingung begünstigen. Vor jedem Lauf den Arbeitsbaum auf den Ausgangsstand zurücksetzen (neuer Klon oder frischer Worktree).
-- **Auftragstext:** je Aufgabe wörtlich und identisch in beiden Bedingungen; keine zusätzlichen Hinweise auf The Swarm oder Stufen.
+- **Auftragstext:** je Aufgabe wörtlich und identisch in beiden Bedingungen; keine zusätzlichen Hinweise auf The Swarm oder Stufen. Das ist eine Ausnahme von MANIFEST §6.2: Ob die gewünschte Stufe eintritt, zeigt ein Probelauf mit The Swarm; sonst eine größere Aufgabe wählen.
+- **Schwierigkeit vorab prüfen:** Ein Probelauf ohne The Swarm muss Fehler machen; löst er alles, eine schwerere Aufgabe wählen (MANIFEST §6.2). Probeläufe zählen nicht mit; ihre Zahl und verworfene Aufgaben stehen im Ergebnis, weil die Auswahl die Seite mit The Swarm begünstigen kann.
 - **Rückfragen:** Der Agent darf fragen. Antwortet wird knapp und nach dem Auftragstext; jede Antwort zählt als Nacharbeit.
 
 ## Aufgabentypen
 
-Die vier Typen sind fest. Pro Typ wird einmal vor den Läufen eine konkrete Aufgabe im gewählten Repo festgelegt und samt Abnahmekriterien **vorab** hier eingetragen. Nach dem ersten Lauf werden Aufgabe und Kriterien nicht mehr geändert.
+Die vier Typen sind fest. Pro Typ wird einmal vor den Läufen eine konkrete Aufgabe im gewählten Repo festgelegt und samt Abnahmekriterien **vorab** hier eingetragen. Nach dem ersten gewerteten Lauf werden Aufgabe und Kriterien nicht mehr geändert.
 
 ### 1 · Bugfix mit Test
 
@@ -146,5 +147,5 @@ Ein Modell, ein kleines Übungsprojekt mit Tests, je Aufgabe drei Läufe pro Bed
 
 - **Qualität:** kein erkennbarer Unterschied. Bei den Projektregeln überlappen sich die Spannen.
 - **Kosten und Dauer:** mit The Swarm in jedem Laufpaar höher.
-- **Grenzen:** Die Aufgaben waren zu leicht, auch ohne The Swarm war der Auftrag immer erfüllt; ein Vorteil dort konnte sich nicht zeigen (L-077). Stufe L wurde nicht gemessen. Aufgaben und Auswertung stammen von einem Agent, der am Regelwerk mitgearbeitet hat; blind war die Auswertung nicht.
+- **Grenzen:** Die Aufgaben waren zu leicht, auch ohne The Swarm war der Auftrag immer erfüllt; ein Vorteil dort konnte sich nicht zeigen (MANIFEST §6.2). Stufe L wurde nicht gemessen. Aufgaben und Auswertung stammen von einem Agent, der am Regelwerk mitgearbeitet hat; blind war die Auswertung nicht.
 - **Vorlauf:** Ein Lauf je Bedingung vom Typ 1 (Bugfix) und eine Probe der größeren Aufgabe zählen nicht mit.

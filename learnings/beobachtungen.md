@@ -53,14 +53,6 @@ Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß geworde
 ### L-076 · Übergabe nicht in nicht interaktiven Lauf
 - **Beobachtung:** Der Koordinator startete die Nachfolge-Sitzung über den Kommandozeilen-Lauf des Werkzeugs im Hintergrund. In diesem Modus war das Frage-Werkzeug gesperrt; Freigaben per Dialog scheiterten, die Sitzung konnte nur im Fließtext fragen. Über die Schnittstelle des laufenden Servers gestartete Sitzungen fragten normal.
 
-### L-077 · Messaufgaben mit fester Stufe
-- **Beobachtung:** Die ersten Messaufgaben waren klein. Der Koordinator stufte alle Läufe als einfach ein und erledigte sie ohne Subagent; die zu messenden Delegations-Maßnahmen konnten dort gar nicht wirken. Erst größere Aufgaben mit ausdrücklich verlangter Stufe und unabhängigem Prüfer ergaben eine brauchbare Basis.
-- **Zweite Beobachtung:** (2026-12-27) In einem Vergleich mit und ohne Regelwerk erfüllten alle Läufe beider Seiten jedes Kriterium aus dem Auftrag, auch bei einer eigens schwerer gewählten Aufgabe. Sichtbar wurden nur höhere Kosten und Dauer mit Regelwerk (Median 0,72 statt 0,55 USD und 317 statt 235 Sekunden); ein Vorteil beim Auftrag hätte sich nicht zeigen können.
-
-### L-078 · Kostenregeln an Gesamtkosten messen
-- **Beobachtung:** Zwei Regeln für den Koordinator (mehr an Subagents abgeben; keine eigenen Aufrufe nur für Statusmeldungen) senkten seinen Kostenanteil deutlich und seine eigenen Kosten leicht, bei gleicher Qualität. Die Gesamtkosten stiegen dabei, weil die Arbeit zur Umsetzer-Rolle wanderte und die Grundlast des Koordinators je Aufruf blieb. Eine geplante Kontextgrenze hätte nie gegriffen, weil der Kontext bei diesen Aufgaben weit darunter blieb.
-- **Zweite Beobachtung:** (2026-12-27, fremde, veröffentlichte Messung, nicht nachgemessen) Ein Plugin warb mit über 99 % kleineren Werkzeug-Ausgaben. In den Vergleichen des Projekts selbst waren die Gesamtkosten gegenüber dem Lauf ohne Plugin bei sechs kurzen Aufgaben (48 Paare) 2,2 % höher und bei fünf Beispiel-Aufträgen (20 Paare) 15,5 % höher, dort bei 18 statt 20 bestandenen Läufen. Nur bei Aufgaben mit sehr großen Ausgaben (12 Läufe je Seite) sanken sie, von 0,61 auf 0,35 USD.
-
 ### L-079 · Prüfer ohne Laufrecht meldet Unprüfbares
 - **Beobachtung:** Ein Prüfer sollte ein Skript mit eigenen Läufen prüfen. Seine Rechte sperrten Befehle mit dem Konfigurationspfad, in dem das Skript lag. Er prüfte nur den Code und meldete Kriterien als „teilweise“, ohne dass die Ursache im Ergebnis vorne stand.
 

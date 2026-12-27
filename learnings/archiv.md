@@ -25,6 +25,27 @@ Kontext: Ein Agent behob Review-Befunde an den Prüfskripten eines Regelwerks un
 
 ---
 
+## 2026-12-03 · Kostenmaßnahmen für einen Koordinator gemessen
+
+Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß gewordene Sitzung an eine neue und maß danach Maßnahmen gegen seine eigenen Kosten. Dafür liefen drei feste Aufgaben (Doku-Release, Feature mit Tests, Review eines fremden Repos) mit versteckter Abnahme bzw. Lösungsschlüssel je zweimal vor und nach jeder Maßnahme.
+
+### L-077 · Messaufgaben mit fester Stufe
+- **Beobachtung:** Die ersten Messaufgaben waren klein. Der Koordinator stufte alle Läufe als einfach ein und erledigte sie ohne Subagent; die zu messenden Delegations-Maßnahmen konnten dort gar nicht wirken. Erst größere Aufgaben mit ausdrücklich verlangter Stufe und unabhängigem Prüfer ergaben eine brauchbare Basis.
+- **Zweite Beobachtung:** (2026-12-27) In einem Vergleich mit und ohne Regelwerk erfüllten alle Läufe beider Seiten jedes Kriterium aus dem Auftrag, auch bei einer eigens schwerer gewählten Aufgabe. Sichtbar wurden nur höhere Kosten und Dauer mit Regelwerk (Median 0,72 statt 0,55 USD und 317 statt 235 Sekunden); ein Vorteil beim Auftrag hätte sich nicht zeigen können.
+- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst und ob sie ohne die Maßnahme Fehler macht; löst sie alles, kann die Messung keinen Qualitätsgewinn zeigen.
+- **Beobachtungen:** 2
+- **Status:** übernommen §6.2
+
+### L-078 · Kostenregeln an Gesamtkosten messen
+- **Beobachtung:** Zwei Regeln für den Koordinator (mehr an Subagents abgeben; keine eigenen Aufrufe nur für Statusmeldungen) senkten seinen Kostenanteil deutlich und seine eigenen Kosten leicht, bei gleicher Qualität. Die Gesamtkosten stiegen dabei, weil die Arbeit zur Umsetzer-Rolle wanderte und die Grundlast des Koordinators je Aufruf blieb. Eine geplante Kontextgrenze hätte nie gegriffen, weil der Kontext bei diesen Aufgaben weit darunter blieb.
+- **Zweite Beobachtung:** (2026-12-27, fremde, veröffentlichte Messung, nicht nachgemessen) Ein Plugin warb mit über 99 % kleineren Werkzeug-Ausgaben. In den Vergleichen des Projekts selbst waren die Gesamtkosten gegenüber dem Lauf ohne Plugin bei sechs kurzen Aufgaben (48 Paare) 2,2 % höher und bei fünf Beispiel-Aufträgen (20 Paare) 15,5 % höher, dort bei 18 statt 20 bestandenen Läufen. Nur bei Aufgaben mit sehr großen Ausgaben (12 Läufe je Seite) sanken sie, von 0,61 auf 0,35 USD.
+- **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle oder an eingesparten Tokens. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
+- **Widerspruch:** Der Anstieg der Gesamtkosten in der Messung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet. In der fremden Messung sank bei Aufgaben mit sehr großen Ausgaben auch der Gesamtpreis.
+- **Beobachtungen:** 2 (zweite: fremde, veröffentlichte Messung)
+- **Status:** übernommen §6.2 (ergänzt L-046)
+
+---
+
 ## 2026-11-30 · Große Werkzeug-Ausgaben
 
 Kontext: Ein Koordinator wertete Statusausgaben vieler Skills und Datenexporte aus.
