@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/the-swarm-banner.svg" alt="The Swarm – Arbeitswissen für KI-Agents, die koordiniert in Phasen arbeiten" width="720"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/the-swarm-banner-dark.png"><img src="assets/the-swarm-banner-light.png" alt="The Swarm – Arbeitswissen für KI-Agents, die koordiniert in Phasen arbeiten" width="720"></picture></p>
 
 # The Swarm
 
