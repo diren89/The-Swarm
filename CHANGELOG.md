@@ -10,6 +10,11 @@ Minor: drei neue Regeln aus Learnings mit je zwei unabhängigen Beobachtungen. K
 - **§6.1 Blockierende Prüfungen** (L-069): Jede Abfrage wird einzeln auf ihren Exitcode geprüft, auch in Pipelines; Ausfälle werden simuliert getestet.
 - **§6.2 Optimierungen messen** (L-046): mindestens zwei Läufe je Konfiguration, ein Einzellauf ist kein Beleg.
 
+### Geändert
+
+- **Beispielrolle `editor-lite` (OpenCode):** `mv` und `git mv` nur noch nach Rückfrage statt frei, weil das Muster §5.5 widersprach. Wer die Rolle schon installiert hat, übernimmt die beiden Zeilen.
+- **Beispielrollen `editor-lite`, `reviewer`, `skill-master` (OpenCode):** zusätzlich `<` und Backticks gesperrt, bisher nur `>`. Wirkung zur Laufzeit nicht geprüft.
+
 ### Verdichtet
 
 - §0.1 „Immer: Grundsätze nach Kern, Vorrang nach §0.3“ gestrichen: steht im Kopf des Manifests und in §1.
@@ -17,7 +22,7 @@ Minor: drei neue Regeln aus Learnings mit je zwei unabhängigen Beobachtungen. K
 
 ### Learnings
 
-- Übernommen: L-040, L-046, L-069 (nach Ablauf der Frist archiviert, mit zweiter Beobachtung zurückgeholt) und L-070 (steht als Prüfpunkt in §9.1).
+- Übernommen: L-040, L-046, L-069 (nach Ablauf der Frist archiviert, mit zweiter Beobachtung zurückgeholt) und L-070 (steht seit 2.4.0 als Prüfpunkt in §9.1, 1 Beobachtung).
 - Verfallen (Frist bis 2026-12-26): L-064, L-065, L-066, L-068, L-071, L-072.
 
 ## 2.7.1 · 2026-12-26

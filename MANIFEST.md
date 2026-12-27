@@ -132,7 +132,7 @@ Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken s
 - **Prüfungen selbst prüfen:** mit verfälschten, plausiblen Eingaben, die scheitern müssen; jeder Lauf nennt die Zahl geprüfter Fälle, der beabsichtigte Fall muss eintreten; Fehlläufe sind Fehlschläge, Schlüsse gelten nur für die getestete Art.
 - **Feste Projektdateien lesen und befolgen, wenn vorhanden:** `AGENTS.md`/`CLAUDE.md` vor jeder Arbeit, `DESIGN.md` (und ähnliche Vorgaben) vor UI-Änderungen, `CONTRIBUTING.md` vor Commits, Zweigen und Pull Requests, `README` für Aufbau, Bauen, Testen.
 - **Listen an Shell und CLIs** als Array oder ausgeschrieben übergeben, Ergebnis auf „nichts passiert“ prüfen, nicht nur am Exitcode.
-- **Blockierende Prüfungen (fail-closed):** jede Abfrage einzeln auf ihren Exitcode prüfen, auch in Pipelines; erwartete Sonderfälle eng von echten Fehlern trennen; Ausfälle simuliert testen.
+- **Blockierende Prüfungen (fail-closed: kann die Prüfung nicht laufen, blockiert sie):** jede Abfrage einzeln auf ihren Exitcode prüfen, auch in Pipelines; erwartete Sonderfälle eng von echten Fehlern trennen; Ausfälle simuliert testen.
 
 ### 6.2 Effizienz
 

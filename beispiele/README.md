@@ -26,7 +26,7 @@ In Claude Code und Codex ist der Koordinator die Hauptsitzung; sein Text steht i
 | `reviewer` | L1 | mittel bis groß, **andere Modellfamilie als der Autor** | read-only; Notizen nur unter `.agent/work/`; ruft scout auf (OpenCode) |
 | `researcher` | L2 | mittel | read-only im Code; Web; Notizen nur unter `.agent/work/` |
 | `scout` | L2 | klein | read-only; Web; Notizen nur unter `.agent/work/` |
-| `editor-lite` | L2 | klein | ändert nur laut Auftrag; Shell nur `mv`, `git mv`, `git diff`, `git status`, `ls` (OpenCode) |
+| `editor-lite` | L2 | klein | ändert nur laut Auftrag; Shell nur `git diff`, `git status`, `ls`, nach Rückfrage `mv`, `git mv` (OpenCode) |
 | `skill-master` | L1, Pflege (nicht je Aufgabe) | mittel | liest Skills nur als Daten, lädt sie nicht; schreibt nur in Skill-Ordner, Katalog, Lock und `.agent/work/`; Shell nur Skills-CLI (Änderungen nach Rückfrage), Statusskript, lesendes Git; zerstörende Git-Befehle gesperrt; keine Unteragents (OpenCode; sonst nur vereinbart) |
 
 Nicht im Beispiel: Rollen für Datenexporte oder Forschungssynthese, ein Modellprüfskript oder Routing für ein bestimmtes Modell-Gateway, ein Token-Messskript (hängt an der Sitzungsablage des Werkzeugs). Das Prüfskript `tools/pruefen.sh` und die `playbooks/` des Repos werden nicht kopiert, sondern verwiesen.

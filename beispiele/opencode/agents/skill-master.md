@@ -61,6 +61,8 @@ permissions:
   - { action: "shell", resource: "git restore *", effect: deny }
   - { action: "shell", resource: "rm *", effect: deny }
   - { action: "shell", resource: "*>*", effect: deny }
+  - { action: "shell", resource: "*<*", effect: deny }
+  - { action: "shell", resource: "*`*", effect: deny }
   - { action: "read", resource: "*.env", effect: ask }
   - { action: "read", resource: "*.env.*", effect: ask }
   # Schutzliste (<GESCHÜTZTE_SKILLS>): Platzhalter ersetzen und Kommentarzeichen entfernen. Muss GANZ AM ENDE stehen (die letzte passende Regel gewinnt), hinter allen Freigaben oben. Probe: beispiele/probe/skill-schutz.md
