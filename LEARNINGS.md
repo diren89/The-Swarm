@@ -6,6 +6,16 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 
 ---
 
+## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
+
+### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
+- **Regel:** Bei fail-closed jede Abfrage einzeln auf ihren Exitcode prüfen, erwartete Sonderfälle (z. B. kein Repo) eng von echten Fehlern trennen und Ausfälle per Wrapper simuliert testen.
+- **Auslöser:** Prüfskripte oder Hooks, die blockieren sollen, wenn sie nicht prüfen können.
+- **Beobachtungen:** 2
+- **Status:** neu
+
+---
+
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 ### L-080 · Hilfsagent hebelt Allowlist aus

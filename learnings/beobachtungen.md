@@ -4,6 +4,16 @@ Kontext und Beobachtung zu jedem Eintrag in [LEARNINGS.md](../LEARNINGS.md), gle
 
 ---
 
+## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
+
+Kontext: Ein Agent behob Review-Befunde an den Prüfskripten eines Regelwerks und lud den Stand in einem Zug hoch. L-069 stammt vom 2026-11-26 (Skill-Praxis und Regelwerk-Release), war kurz als verfallen archiviert und kam mit der zweiten Beobachtung zurück.
+
+### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
+- **Beobachtung:** Ein als fail-closed beschriebenes Shell-Gate ließ Commits durch, weil Fehler von Abfragen in Prozesssubstitution, Pipelines oder einem „kein Repo → durchlassen“-Zweig nicht vom Normalfall unterschieden wurden; erst ein unabhängiger Review mit simulierten Ausfällen fand es, in mehreren Runden.
+- **Zweite Beobachtung:** Prüfung, Commit und Push standen in einem Befehl; die Prüfung lief durch `| tail -1`, ihr Exitcode ging verloren, und ein roter Stand wurde hochgeladen. Die Meldung „FAIL“ stand in der Ausgabe, hielt aber nichts auf. Erst die automatische Prüfung auf der Plattform machte es sichtbar. Danach liefen dieselben Schritte mit `set -e -o pipefail`.
+
+---
+
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 Kontext: Ein Koordinator sollte Agents steuern, die in einem persönlichen Notizbestand (Markdown-Wissensspeicher) arbeiten, und deren Rückfragen an die Nutzerin weitergeben. Vor der Umsetzung liefen Proben mit einem Probe-Agent auf Testbeständen, danach echte Läufe des neuen Agents und zwei unabhängige Reviews.

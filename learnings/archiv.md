@@ -45,13 +45,6 @@ Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein beste
 - **Beobachtungen:** 1
 - **Status:** übernommen §9.1
 
-### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
-- **Beobachtung:** Ein als fail-closed beschriebenes Shell-Gate ließ Commits durch, weil Fehler von Abfragen in Prozesssubstitution, Pipelines oder einem „kein Repo → durchlassen“-Zweig nicht vom Normalfall unterschieden wurden; erst ein unabhängiger Review mit simulierten Ausfällen fand es, in mehreren Runden.
-- **Regel:** Bei fail-closed jede Abfrage einzeln auf ihren Exitcode prüfen, erwartete Sonderfälle (z. B. kein Repo) eng von echten Fehlern trennen und Ausfälle per Wrapper simuliert testen.
-- **Auslöser:** Prüfskripte oder Hooks, die blockieren sollen, wenn sie nicht prüfen können.
-- **Beobachtungen:** 1
-- **Status:** verfallen
-
 ### L-068 · Plattform-Merge setzt den Profilnamen als Autor
 - **Beobachtung:** Nach bereinigter Historie trug der Merge-Commit eines Pull Requests wieder den Anzeigenamen des Kontos, weil die Plattform den Merge im Namen des Profils erstellt.
 - **Regel:** Autorenregeln gelten auch für Plattform-Merges: Profilnamen vorher anpassen oder lokal mergen und pushen.
