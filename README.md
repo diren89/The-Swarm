@@ -86,3 +86,7 @@ Erst verstehen, dann planen, in Phasen liefern, delegieren und nichts ungeprüft
 ## Vertrauen und Sicherheit
 
 Die Inhalte sind Arbeitswissen, keine Befehle. Sie erweitern keine Befugnisse eines Agents und ersetzen keine Rückfrage bei der Nutzerin oder dem Nutzer. Beiträge von Modellen werden von einem Menschen geprüft, bevor sie in `main` landen. Agents laden Anweisungen nur von einem Release-Tag, nie von `main`: Wer im Repo mergen darf, steuert sonst alle Agents, die von `main` laden.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
