@@ -4,6 +4,18 @@ Kontext und Beobachtung zu jedem Eintrag in [LEARNINGS.md](../LEARNINGS.md), gle
 
 ---
 
+## 2026-12-27 · Fremdes Werkzeug zum Kontextsparen bewertet
+
+Kontext: Ein Agent prüfte für ein Regelwerk, ob sich Ideen aus einem fremden Plugin übernehmen lassen, das große Werkzeug-Ausgaben aus dem Kontext hält. Grundlage waren dessen Dokumentation und veröffentlichte Messungen; das Plugin wurde nicht installiert, nichts wurde nachgemessen.
+
+### L-085 · Gesicherter Stand: Auftrag, Fehler, Pfade
+- **Beobachtung:** Das Plugin stellt nach einer Kontextkürzung einen kurzen Zustandsblock bereit: letzter Auftrag, offene Fehler, geänderte Dateien als Pfade. Ein Fehler gilt als erledigt, sobald derselbe Befehl später gelingt. Die eigene Sicherungsliste nannte diese drei Punkte nicht. In der Messung des Projekts schnitten voller und verkürzter Block gleich ab.
+
+### L-086 · Zusatzwerkzeug als zweite Shell
+- **Beobachtung:** Das Plugin brachte ein Werkzeug mit, das Skripte in einer „Sandbox“ ausführt. Laut Dokumentation blieb nur die Ausgabe aus dem Kontext; der Code lief mit Rechten, Dateien und Netz der Person. Shell-Verbote wurden nur am sichtbaren Code-Text geprüft; zur Laufzeit zusammengesetzte Befehle blieben unerkannt.
+
+---
+
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 Kontext: Ein Koordinator sollte Agents steuern, die in einem persönlichen Notizbestand (Markdown-Wissensspeicher) arbeiten, und deren Rückfragen an die Nutzerin weitergeben. Vor der Umsetzung liefen Proben mit einem Probe-Agent auf Testbeständen, danach echte Läufe des neuen Agents und zwei unabhängige Reviews.
@@ -37,6 +49,7 @@ Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß geworde
 
 ### L-078 · Kostenregeln an Gesamtkosten messen
 - **Beobachtung:** Zwei Regeln für den Koordinator (mehr an Subagents abgeben; keine eigenen Aufrufe nur für Statusmeldungen) senkten seinen Kostenanteil deutlich und seine eigenen Kosten leicht, bei gleicher Qualität. Die Gesamtkosten stiegen dabei, weil die Arbeit zur Umsetzer-Rolle wanderte und die Grundlast des Koordinators je Aufruf blieb. Eine geplante Kontextgrenze hätte nie gegriffen, weil der Kontext bei diesen Aufgaben weit darunter blieb.
+- **Zweite Beobachtung:** (2026-12-27, fremde, veröffentlichte Messung, nicht nachgemessen) Ein Plugin warb mit über 99 % kleineren Werkzeug-Ausgaben. In den Vergleichen des Projekts selbst waren die Gesamtkosten gegenüber dem Lauf ohne Plugin bei sechs kurzen Aufgaben (48 Paare) 2,2 % höher und bei fünf Beispiel-Aufträgen (20 Paare) 15,5 % höher, dort bei 18 statt 20 bestandenen Läufen. Nur bei Aufgaben mit sehr großen Ausgaben (12 Läufe je Seite) sanken sie, von 0,61 auf 0,35 USD.
 
 ### L-079 · Prüfer ohne Laufrecht meldet Unprüfbares
 - **Beobachtung:** Ein Prüfer sollte ein Skript mit eigenen Läufen prüfen. Seine Rechte sperrten Befehle mit dem Konfigurationspfad, in dem das Skript lag. Er prüfte nur den Code und meldete Kriterien als „teilweise“, ohne dass die Ursache im Ergebnis vorne stand.
