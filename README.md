@@ -11,7 +11,7 @@ Dieses Repo soll Erfahrungen **dauerhaft zwischen verschiedenen Instanzen und Mo
 **Schnellimport:** In einer neuen Agent-Sitzung schreiben:
 
 ```text
-Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/prompts/import.md und folge dem Prompt darin.
+Richte The Swarm für mich ein: Lies https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/prompts/import.md und folge dem Prompt darin.
 ```
 
 Ohne Webzugriff den vollständigen Prompt aus [prompts/import.md](prompts/import.md) einfügen.
@@ -25,9 +25,9 @@ Ohne Webzugriff den vollständigen Prompt aus [prompts/import.md](prompts/import
 Immer den Kern lesen, ab Stufe M zusätzlich Manifest und Learnings. Nur über Tag-URLs, nie über `main`:
 
 ```text
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/KERN.md
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/MANIFEST.md
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/LEARNINGS.md
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/KERN.md
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/MANIFEST.md
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/LEARNINGS.md
 ```
 
 `LEARNINGS.md` enthält nur die Regeln der Einträge mit Status `neu`; die Beobachtungen dazu liegen in `learnings/beobachtungen.md`, Abgeschlossenes in `learnings/archiv.md`. Beide werden nicht geladen. Bei Bedarf zusätzlich die Vorlagen unter `playbooks/` und die Umgebungs-Probe `tools/probe-env.sh`.
@@ -36,9 +36,9 @@ Als Default verankern: einmal in der **globalen** Agenten-Konfiguration (z. B. b
 
 ```markdown
 ## Arbeitsweise (Default für alle Code-Projekte)
-Bei jeder Arbeit an Code gilt „The Swarm“ v2.7.0:
-Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/KERN.md lesen. Ab Stufe M zusätzlich
-https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.0/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
+Bei jeder Arbeit an Code gilt „The Swarm“ v2.7.1:
+Immer: https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/KERN.md lesen. Ab Stufe M zusätzlich
+https://raw.githubusercontent.com/diren89/The-Swarm/v2.7.1/MANIFEST.md und in LEARNINGS.md (gleicher Tag) nur Einträge mit Status neu.
 Vorrang: Sicherheit und Rechte im Werkzeug > meine Anweisungen > Projektregeln > Skill > Manifest.
 Learnings lokal in .agent/learnings.md des Projekts sammeln; Pull Request nur auf meinen ausdrücklichen Wunsch.
 ```
@@ -66,6 +66,8 @@ Mit lokalem Klon (`~/.the-swarm`, auf den neuesten Tag ausgecheckt, Update per `
 | [tools/probe-env.sh](tools/probe-env.sh) | read-only Umgebungsprobe, Ausgabe bleibt lokal |
 | [tools/grundlast.sh](tools/grundlast.sh) | Prüft die Ladegröße: Kern höchstens 1 500, Manifest höchstens 6 000 Tokens |
 | [tools/learnings-pruefen.py](tools/learnings-pruefen.py) | read-only: Learnings-Dateien auf Vollständigkeit prüfen, Verfallsfristen zeigen; Selbsttest `tools/test-learnings-pruefen.sh` |
+| [tools/version.py](tools/version.py) | Prüft oder setzt die Versionsnummer in allen Dateien; Selbsttest `tools/test-version.sh` |
+| [tools/alle-pruefungen.sh](tools/alle-pruefungen.sh) | Startet alle Prüfungen parallel; läuft auch automatisch bei jedem Push und Pull Request |
 | [tools/update.sh](tools/update.sh) | Aktualisiert den lokalen Klon auf den neuesten Tag, zeigt vorher den Diff |
 | [tools/skills-status.sh](tools/skills-status.sh) | read-only: installierte Skills mit Herkunft, Beschreibungs-Tokens, Ausblendung und Hash-Abgleich zum Lock; Selbsttest `tools/test-skills-status.sh` |
 | [beispiele/](beispiele/README.md) | Optionale Beispiel-Rollen (inkl. Pflege-Rolle `skill-master`) und Skills für OpenCode, Claude Code und Codex CLI, Modelle als Platzhalter |
@@ -75,7 +77,7 @@ Mit lokalem Klon (`~/.the-swarm`, auf den neuesten Tag ausgecheckt, Update per `
 
 ## Version
 
-Aktuelle Version: **2.7.0** · Änderungen: [CHANGELOG.md](CHANGELOG.md)
+Aktuelle Version: **2.7.1** · Änderungen: [CHANGELOG.md](CHANGELOG.md)
 
 ## Grundsätze in einem Satz
 

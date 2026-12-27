@@ -1,6 +1,6 @@
 # Für Agents
 
-Dieses Repo ist ein Regelwerk über Arbeitsweise (Version 2.7.0), kein Softwareprojekt.
+Dieses Repo ist ein Regelwerk über Arbeitsweise (Version 2.7.1), kein Softwareprojekt.
 
 ## Wenn du nach dem Regelwerk arbeitest
 
@@ -11,6 +11,7 @@ Dieses Repo ist ein Regelwerk über Arbeitsweise (Version 2.7.0), kein Softwarep
 ## Wenn du an diesem Repo arbeitest
 
 - Beiträge nur nach `CONTRIBUTING.md`: anonym, allgemein, nie direkt in `main`. Pull Requests nur auf ausdrücklichen Wunsch der Nutzerin; Learnings zuerst lokal sammeln.
+- Vor jedem Commit alle Prüfungen: `bash tools/alle-pruefungen.sh`. Versionsnummer nur mit `python3 tools/version.py --setzen X.Y.Z` ändern.
 - Grundlast prüfen: `bash tools/grundlast.sh` (Kern höchstens 1 500, Manifest höchstens 6 000 Tokens). Vor jeder Minor-Version verdichten.
 - Abschnittsnummern im Manifest sind stabil: nie umnummerieren, nur ergänzen; Verweise (`§x`) in Kern, Learnings, Archiv und Beispielen müssen weiter stimmen.
 - `LEARNINGS.md` enthält nur Einträge mit Status `neu` und nur deren Regel; Kontext und Beobachtung stehen in `learnings/beobachtungen.md`. Vor einem neuen Eintrag auch das Archiv durchsuchen; Abgeschlossenes zieht wortgleich nach `learnings/archiv.md`. Prüfen: `python3 tools/learnings-pruefen.py`.

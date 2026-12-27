@@ -1,0 +1,26 @@
+# Startet tools/alle-pruefungen.sh. Bewusst ohne fremde Aktionen (playbooks/sicherheit.md, Lieferkette): Der Stand wird mit git geholt.
+name: Prüfen
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    name: pruefen (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 10
+    steps:
+      - name: Stand holen
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --tags origin "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+      - name: Alle Prüfungen
+        run: bash tools/alle-pruefungen.sh
