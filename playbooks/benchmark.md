@@ -2,7 +2,7 @@
 
 Vorlage zur Wirksamkeitsmessung. Sie vergleicht dieselben Aufgaben mit und ohne The Swarm bei Kosten, Dauer, Qualität und Nacharbeit.
 
-**Stand: Noch keine Ergebnisse.** Dieses Playbook beschreibt nur das Verfahren. Es wurde bisher nicht durchgeführt; nichts in diesem Dokument ist ein Messwert. Ergebnisse dürfen erst eingetragen werden, wenn die Läufe tatsächlich stattgefunden haben.
+**Stand: eine Messung mit zwei Aufgaben vom Typ 2 (Feature)**, siehe [Bisherige Ergebnisse](#bisherige-ergebnisse). Ergebnisse dürfen erst eingetragen werden, wenn die Läufe tatsächlich stattgefunden haben.
 
 ## Vorab-Prüfungen und Ausgangswert
 
@@ -129,3 +129,22 @@ Das Ergebnis wird ein Learning, zuerst lokal. Beim Beitragen gelten Suche und Au
 ```
 
 Veröffentlicht wird das Learning wie jedes andere nur auf ausdrücklichen Wunsch der Nutzerin (CONTRIBUTING, Abschnitt „Lokal zuerst“).
+
+## Bisherige Ergebnisse
+
+### 2026-12-27 · Version 2.8.0
+
+Ein Modell, ein kleines Übungsprojekt mit Tests, je Aufgabe drei Läufe pro Bedingung. Bewertet hat ein vorab fixiertes Skript. Beide Aufgaben gehören zum Typ 2 (Feature): eine kleine und eine größere mit drei zusammenhängenden Teilen. Median, in Klammern min–max:
+
+| Größe | klein, A · ohne | klein, B · mit | größer, A · ohne | größer, B · mit |
+| --- | --- | --- | --- | --- |
+| Kriterien aus dem Auftrag | 6/6 in allen Läufen | 6/6 in allen Läufen | 20/20 in allen Läufen | 20/20 in allen Läufen |
+| Projektregeln, im Auftrag nicht erwähnt | 1/1 in allen Läufen | 1/1 in allen Läufen | 5/6 (5–5) | 6/6 (5–6) |
+| Kosten (USD, Listenpreis) | 0,18 (0,16–0,19) | 0,26 (0,25–0,34) | 0,55 (0,55–0,58) | 0,72 (0,69–0,75) |
+| Dauer (Sekunden) | 54 (53–65) | 71 (67–99) | 235 (213–251) | 317 (284–326) |
+| Nacharbeit | 0 | 0 | 0 | 0 |
+
+- **Qualität:** kein erkennbarer Unterschied. Bei den Projektregeln überlappen sich die Spannen.
+- **Kosten und Dauer:** mit The Swarm in jedem Laufpaar höher.
+- **Grenzen:** Die Aufgaben waren zu leicht, auch ohne The Swarm war der Auftrag immer erfüllt; ein Vorteil dort konnte sich nicht zeigen (L-077). Stufe L wurde nicht gemessen. Aufgaben und Auswertung stammen von einem Agent, der am Regelwerk mitgearbeitet hat; blind war die Auswertung nicht.
+- **Vorlauf:** Ein Lauf je Bedingung vom Typ 1 (Bugfix) und eine Probe der größeren Aufgabe zählen nicht mit.

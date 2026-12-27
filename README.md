@@ -59,7 +59,7 @@ Mit lokalem Klon (`~/.the-swarm`, auf den neuesten Tag ausgecheckt, Update per `
 | [playbooks/agent-brief.md](playbooks/agent-brief.md) | Vorlage für Aufträge an Umsetzer und Prüfer |
 | [playbooks/phase-retro.md](playbooks/phase-retro.md) | Vorlage für die Retrospektive nach jeder Phase |
 | [playbooks/korrektur-brief.md](playbooks/korrektur-brief.md) | Übergabe einer Korrekturrunde an eine frische Sitzung |
-| [playbooks/benchmark.md](playbooks/benchmark.md) | Wirksamkeitsmessung mit und ohne The Swarm (Verfahren, noch keine Ergebnisse); Vorab-Prüfungen und Ausgangswert |
+| [playbooks/benchmark.md](playbooks/benchmark.md) | Wirksamkeitsmessung mit und ohne The Swarm (Verfahren und erste Ergebnisse); Vorab-Prüfungen und Ausgangswert |
 | [playbooks/sicherheit.md](playbooks/sicherheit.md) | Fremde Inhalte als Daten, personenbezogene Daten, Veröffentlichungsprüfung, Lieferkette |
 | [playbooks/schleife.md](playbooks/schleife.md) | Grenzen für Läufe ohne Aufsicht: Fortschrittsmarken, Budget, Stopp, Rückweg |
 | [playbooks/skills.md](playbooks/skills.md) | Externe Skills aufnehmen, festpinnen, aktualisieren, ausblenden, schützen; eigene Skills aus bewährtem Code; Herkunft ermitteln; Plugin-Abhängigkeiten; Skill-Katalog; Mechanismen je Werkzeug |

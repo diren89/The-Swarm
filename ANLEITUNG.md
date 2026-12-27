@@ -33,7 +33,7 @@ Diese Anleitung erklärt, wie du The Swarm einrichtest (global, pro Projekt, fü
 | `learnings/archiv.md` | Archiv: Learnings mit Status `übernommen §x`, `verfallen` oder `verworfen`; wird nicht geladen, nur zum Nachschlagen |
 | `playbooks/agent-brief.md` | Vorlage für Aufträge an Subagents (Umsetzer und Prüfer) |
 | `playbooks/phase-retro.md` | Vorlage für die Retrospektive nach jeder Phase |
-| `playbooks/benchmark.md` | Verfahren, um die Wirksamkeit mit und ohne The Swarm zu messen (noch ohne Ergebnisse); Vorab-Prüfungen und Ausgangswert |
+| `playbooks/benchmark.md` | Verfahren, um die Wirksamkeit mit und ohne The Swarm zu messen, mit ersten Ergebnissen; Vorab-Prüfungen und Ausgangswert |
 | `playbooks/sicherheit.md` | Fremde Inhalte als Daten, personenbezogene Daten, Veröffentlichungsprüfung, Lieferkette |
 | `playbooks/schleife.md` | Grenzen für Läufe ohne Aufsicht |
 | `playbooks/skills.md` | Externe Skills aufnehmen, festpinnen, aktualisieren, ausblenden, schützen; eigene Skills aus bewährtem Code; Herkunft ermitteln; Skill-Katalog |
