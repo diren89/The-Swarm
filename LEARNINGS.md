@@ -6,6 +6,30 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 
 ---
 
+## 2026-12-27 · Regelwerk mit und ohne verglichen
+
+### L-087 · Projektregeln vor der ersten Änderung lesen
+- **Regel:** Schärft §6.1: `CONTRIBUTING.md` und ähnliche Dateien vor der ersten Änderung lesen, nicht erst vor Commit, Zweig oder Pull Request. Regeln zu Kopien, Doku und Stil gelten schon für die Änderung.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
+## 2026-12-27 · Fremdes Werkzeug zum Kontextsparen bewertet
+
+### L-085 · Gesicherter Stand: Auftrag, Fehler, Pfade
+- **Regel:** Ergänzt §6.3 (L-054): Zum gesicherten Stand gehören auch der letzte Auftrag im Wortlaut, noch offene Fehler und die geänderten Dateien als Pfade, keine Dateiinhalte. Ein Fehler ist offen, solange derselbe Befehl danach nicht erfolgreich lief.
+- **Widerspruch:** In der fremden Messung war kein Unterschied zwischen vollem und verkürztem Zustandsblock erkennbar; der Nutzen ist nicht belegt.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+### L-086 · Zusatzwerkzeug als zweite Shell
+- **Regel:** Plugins und angebundene Dienste, die Code ausführen, bei den Rechten wie eine Shell behandeln: Rollen ohne Schreibrecht bekommen sie nicht. „Sandbox“ in der Beschreibung nicht glauben, sondern nachlesen, was sie abschirmt (Kontext, Dateien oder Netz).
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 ### L-080 · Hilfsagent hebelt Allowlist aus
@@ -44,14 +68,14 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 - **Status:** neu
 
 ### L-077 · Messaufgaben mit fester Stufe
-- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst.
-- **Beobachtungen:** 1
+- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst und ob sie ohne die Maßnahme Fehler macht; löst sie alles, kann die Messung keinen Qualitätsgewinn zeigen.
+- **Beobachtungen:** 2
 - **Status:** neu
 
 ### L-078 · Kostenregeln an Gesamtkosten messen
-- **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
-- **Widerspruch:** Der Anstieg der Gesamtkosten in der Messung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet.
-- **Beobachtungen:** 1
+- **Regel:** Kostenmaßnahmen an den Gesamtkosten je Aufgabe bewerten, nicht am Anteil einer Rolle oder an eingesparten Tokens. Vorher an echten Läufen prüfen, ob die Maßnahme den teuren Teil überhaupt trifft (Zahl der Aufrufe des großen Modells, Kontext je Aufruf).
+- **Widerspruch:** Der Anstieg der Gesamtkosten in der Messung lag innerhalb der Streuung zwischen zwei gleichen Läufen, war aber in beiden Messungen gleichgerichtet. In der fremden Messung sank bei Aufgaben mit sehr großen Ausgaben auch der Gesamtpreis.
+- **Beobachtungen:** 2 (zweite: fremde, veröffentlichte Messung)
 - **Status:** neu (ergänzt L-046)
 
 ### L-079 · Prüfer ohne Laufrecht meldet Unprüfbares
