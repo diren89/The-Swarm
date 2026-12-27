@@ -4,16 +4,6 @@ Kontext und Beobachtung zu jedem Eintrag in [LEARNINGS.md](../LEARNINGS.md), gle
 
 ---
 
-## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
-
-Kontext: Ein Agent behob Review-Befunde an den Prüfskripten eines Regelwerks und lud den Stand in einem Zug hoch. L-069 stammt vom 2026-11-26 (Skill-Praxis und Regelwerk-Release), war kurz als verfallen archiviert und kam mit der zweiten Beobachtung zurück.
-
-### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
-- **Beobachtung:** Ein als fail-closed beschriebenes Shell-Gate ließ Commits durch, weil Fehler von Abfragen in Prozesssubstitution, Pipelines oder einem „kein Repo → durchlassen“-Zweig nicht vom Normalfall unterschieden wurden; erst ein unabhängiger Review mit simulierten Ausfällen fand es, in mehreren Runden.
-- **Zweite Beobachtung:** Prüfung, Commit und Push standen in einem Befehl; die Prüfung lief durch `| tail -1`, ihr Exitcode ging verloren, und ein roter Stand wurde hochgeladen. Die Meldung „FAIL“ stand in der Ausgabe, hielt aber nichts auf. Erst die automatische Prüfung auf der Plattform machte es sichtbar. Danach liefen dieselben Schritte mit `set -e -o pipefail`.
-
----
-
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 Kontext: Ein Koordinator sollte Agents steuern, die in einem persönlichen Notizbestand (Markdown-Wissensspeicher) arbeiten, und deren Rückfragen an die Nutzerin weitergeben. Vor der Umsetzung liefen Proben mit einem Probe-Agent auf Testbeständen, danach echte Läufe des neuen Agents und zwei unabhängige Reviews.
@@ -68,23 +58,3 @@ Kontext: Ein Koordinator ließ Prüfer in mehreren Runden gegen Schrittlimits la
 
 ### L-073 · Abgebrochenes Review ist unvollständig
 - **Beobachtung:** Ein Prüfer meldete am Schrittlimit nur einen Teil seiner Befunde; die vollständige Notiz kam später. Die nächste Runde lief bereits, vier Befunde blieben zwei Runden lang unbearbeitet.
-
----
-
-## 2026-11-23 · Token- und Kontextverbrauch einer Agent-Hierarchie messen und senken
-
-Kontext: Ein Koordinator maß den Verbrauch seiner Agent-Hierarchie aus der Sitzungsdatenbank des Agent-Werkzeugs, beschränkte die Werkzeuge je Rolle und verglich einen festen kleinen Code-Auftrag einmal vorher und zweimal nachher.
-
-### L-046 · Kosten über mehrere Läufe vergleichen
-- **Beobachtung:** Derselbe Auftrag kostete nach der Optimierung einmal 0,82 und einmal 1,07 (vorher 1,02), obwohl jeder einzelne Aufruf um 25–40 % billiger war. Die Kosten hingen vor allem an der Zahl der Prüf- und Korrekturrunden, nicht an der Grundlast. Bei kleinen Aufträgen ist die Streuung größer als die Ersparnis.
-- **Zweite Beobachtung:** L-078, Kostenanstieg lag innerhalb der Streuung zwischen zwei gleichen Läufen
-
----
-
-## 2026-11-23 · Rechte eines Daten-Subagents härten
-
-Kontext: Ein Review fand Lücken in Skripten und Rechten eines Daten-Abrufers (kleines Modell). Die Korrekturen liefen über vier Runden mit Reviewer aus anderer Modellfamilie, dazu Live-Proben der Rechte und ein echter Abruf.
-
-### L-040 · Erlaubte Befehlsmuster decken mehr als gedacht
-- **Beobachtung:** Ein Muster wie `python3 skript.py *` ließ auch Umleitungen zu, das Skript konnte so an beliebige Stellen schreiben. Muster wie `rm -rf */_raw` oder `mv <Quelle>/* *` passen auch auf Leerzeichen und weitere Argumente und damit auf fremde Ziele. Ketten, Pipes und `$()` lehnte das Rechtesystem in der Probe dagegen ab.
-- **Zweite Beobachtung:** L-081, Freigabe „Prüfskript mit beliebigen Argumenten“ erlaubte über dessen Reparaturoption das Schreiben

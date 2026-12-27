@@ -6,16 +6,6 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 
 ---
 
-## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
-
-### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
-- **Regel:** Bei fail-closed jede Abfrage einzeln auf ihren Exitcode prüfen, erwartete Sonderfälle (z. B. kein Repo) eng von echten Fehlern trennen und Ausfälle per Wrapper simuliert testen.
-- **Auslöser:** Prüfskripte oder Hooks, die blockieren sollen, wenn sie nicht prüfen können.
-- **Beobachtungen:** 2
-- **Status:** neu
-
----
-
 ## 2026-12-09 · Domänen-Agents mit eigenem Datenbestand unter einem Koordinator
 
 ### L-080 · Hilfsagent hebelt Allowlist aus
@@ -86,22 +76,4 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 ### L-073 · Abgebrochenes Review ist unvollständig
 - **Regel:** Meldet ein Prüfer Schrittlimit oder fehlende Notiz, das Review als unvollständig behandeln: Notiz abwarten oder neu prüfen lassen, bevor korrigiert und erneut geprüft wird. Im Prüfer-Brief verlangen, die Notiz zuerst anzulegen.
 - **Beobachtungen:** 1
-- **Status:** neu
-
----
-
-## 2026-11-23 · Token- und Kontextverbrauch einer Agent-Hierarchie messen und senken
-
-### L-046 · Kosten über mehrere Läufe vergleichen
-- **Regel:** Optimierungen mit einem Messwerkzeug und mindestens zwei Läufen je Konfiguration bewerten. Neben den Gesamtkosten Kosten je Aufruf und Kontext getrennt ausweisen, und die Qualität mit denselben Prüfungen an allen Läufen messen. Einzelläufe nicht als Beleg werten.
-- **Beobachtungen:** 2
-- **Status:** neu
-
----
-
-## 2026-11-23 · Rechte eines Daten-Subagents härten
-
-### L-040 · Erlaubte Befehlsmuster decken mehr als gedacht
-- **Regel:** Schreibende und löschende Shell-Befehle nicht als Muster erlauben, sondern über ein eigenes Skript, das jeden Pfad selbst prüft (aufgelöst, kein Symlink, innerhalb des Arbeitsordners). Umleitungen (`>`, `<`) und Backticks ausdrücklich sperren. Die Auslegung der Muster live belegen (L-039), nicht annehmen.
-- **Beobachtungen:** 2
 - **Status:** neu

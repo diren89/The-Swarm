@@ -11,6 +11,20 @@ Einträge ziehen hierher um, sobald sich ihr Status von `neu` ändert (CONTRIBUT
 
 ---
 
+## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
+
+Kontext: Ein Agent behob Review-Befunde an den Prüfskripten eines Regelwerks und lud den Stand in einem Zug hoch. L-069 stammt vom 2026-11-26 (Skill-Praxis und Regelwerk-Release), war kurz als verfallen archiviert und kam mit der zweiten Beobachtung zurück.
+
+### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
+- **Beobachtung:** Ein als fail-closed beschriebenes Shell-Gate ließ Commits durch, weil Fehler von Abfragen in Prozesssubstitution, Pipelines oder einem „kein Repo → durchlassen“-Zweig nicht vom Normalfall unterschieden wurden; erst ein unabhängiger Review mit simulierten Ausfällen fand es, in mehreren Runden.
+- **Zweite Beobachtung:** Prüfung, Commit und Push standen in einem Befehl; die Prüfung lief durch `| tail -1`, ihr Exitcode ging verloren, und ein roter Stand wurde hochgeladen. Die Meldung „FAIL“ stand in der Ausgabe, hielt aber nichts auf. Erst die automatische Prüfung auf der Plattform machte es sichtbar. Danach liefen dieselben Schritte mit `set -e -o pipefail`.
+- **Regel:** Bei fail-closed jede Abfrage einzeln auf ihren Exitcode prüfen, erwartete Sonderfälle (z. B. kein Repo) eng von echten Fehlern trennen und Ausfälle per Wrapper simuliert testen.
+- **Auslöser:** Prüfskripte oder Hooks, die blockieren sollen, wenn sie nicht prüfen können.
+- **Beobachtungen:** 2
+- **Status:** übernommen §6.1
+
+---
+
 ## 2026-11-30 · Große Werkzeug-Ausgaben
 
 Kontext: Ein Koordinator wertete Statusausgaben vieler Skills und Datenexporte aus.
@@ -181,6 +195,13 @@ Kontext: Ein Koordinator maß den Verbrauch seiner Agent-Hierarchie aus der Sitz
 - **Regel:** Prüfskripte werten den Exit-Code des Befehls selbst aus. Sie weisen die Zahl der ausgeführten Tests ohne übersprungene aus und melden null Tests als Fehler, wenn Tests erwartet sind. Warnungen kennzeichnen sie getrennt. Die Langausgabe gehört je Lauf in eine eigene Datei.
 - **Status:** übernommen §6.1 (Vorlage tools/pruefen.sh)
 
+### L-046 · Kosten über mehrere Läufe vergleichen
+- **Beobachtung:** Derselbe Auftrag kostete nach der Optimierung einmal 0,82 und einmal 1,07 (vorher 1,02), obwohl jeder einzelne Aufruf um 25–40 % billiger war. Die Kosten hingen vor allem an der Zahl der Prüf- und Korrekturrunden, nicht an der Grundlast. Bei kleinen Aufträgen ist die Streuung größer als die Ersparnis.
+- **Zweite Beobachtung:** L-078, Kostenanstieg lag innerhalb der Streuung zwischen zwei gleichen Läufen
+- **Regel:** Optimierungen mit einem Messwerkzeug und mindestens zwei Läufen je Konfiguration bewerten. Neben den Gesamtkosten Kosten je Aufruf und Kontext getrennt ausweisen, und die Qualität mit denselben Prüfungen an allen Läufen messen. Einzelläufe nicht als Beleg werten.
+- **Beobachtungen:** 2
+- **Status:** übernommen §6.2
+
 ### L-045 · Werkzeuge je Rolle sperren, Wirkung an der Grundlast messen
 - **Beobachtung:** Der Kontext beim ersten Aufruf (Grundlast) lag bei Rollen mit allen Diensten bei 25–33k Tokens, bei eng berechtigten Rollen bei 4–9k. Die Beschreibungen der angebundenen Dienste machten den Unterschied. Nur die Sammel-Schnittstelle der Dienste zu sperren erhöhte die Grundlast (von 22k auf 30k), weil das Werkzeug die Dienste dann einzeln auflistete. Erst Dienste, Sammel-Schnittstelle und Skill-Liste zusammen gesperrt senkten sie um 40–57 %.
 - **Regel:** Jede Rolle bekommt nur die Werkzeuge und Dienste, die sie braucht. Die Wirkung einer Sperre an der gemessenen Grundlast belegen, nicht an der Doku. Danach je Rolle eine Probe mit erlaubten und verbotenen Aufrufen, belegt im Sitzungsprotokoll.
@@ -222,6 +243,13 @@ Kontext: Ein Koordinator baute ein Oberflächen-Plugin für eine Desktop-App (Ü
 ## 2026-11-23 · Rechte eines Daten-Subagents härten
 
 Kontext: Ein Review fand Lücken in Skripten und Rechten eines Daten-Abrufers (kleines Modell). Die Korrekturen liefen über vier Runden mit Reviewer aus anderer Modellfamilie, dazu Live-Proben der Rechte und ein echter Abruf.
+
+### L-040 · Erlaubte Befehlsmuster decken mehr als gedacht
+- **Beobachtung:** Ein Muster wie `python3 skript.py *` ließ auch Umleitungen zu, das Skript konnte so an beliebige Stellen schreiben. Muster wie `rm -rf */_raw` oder `mv <Quelle>/* *` passen auch auf Leerzeichen und weitere Argumente und damit auf fremde Ziele. Ketten, Pipes und `$()` lehnte das Rechtesystem in der Probe dagegen ab.
+- **Zweite Beobachtung:** L-081, Freigabe „Prüfskript mit beliebigen Argumenten“ erlaubte über dessen Reparaturoption das Schreiben
+- **Regel:** Schreibende und löschende Shell-Befehle nicht als Muster erlauben, sondern über ein eigenes Skript, das jeden Pfad selbst prüft (aufgelöst, kein Symlink, innerhalb des Arbeitsordners). Umleitungen (`>`, `<`) und Backticks ausdrücklich sperren. Die Auslegung der Muster live belegen (L-039), nicht annehmen.
+- **Beobachtungen:** 2
+- **Status:** übernommen §5.5
 
 ### L-039 · Rechte-Proben an der Wirkung prüfen
 - **Beobachtung:** Ein Subagent probierte erlaubte und verbotene Shell-Aufrufe und meldete alle Umgehungsversuche als „abgelehnt“. Im Protokoll stand ein Aufruf mit Umleitung (`skript --help > /pfad`) aber als ausgeführt, und die Datei lag im Dateisystem. Ohne diesen Abgleich wäre eine Schreiblücke als geschlossen gemeldet worden.
