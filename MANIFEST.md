@@ -1,6 +1,6 @@
 # The Swarm · Manifest: Koordinierte Agentenarbeit
 
-Version 2.7.1 · Stand 26.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
+Version 2.8.0 · Stand 27.12.2026 · lebendes Dokument, Änderungen nur über [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Handbuch für **koordinierende Agents**: in Phasen planen, an **Subagents** verteilen, **selbst prüfen und verbessern**, lernen. Es vertieft den [Kern](KERN.md).
 
@@ -15,8 +15,6 @@ Standard für **jede Arbeit an Code** (Projekte, Skripte, Konfiguration, Infrast
 ### 0.1 Nach Aufgabengröße skalieren
 
 Stufen nach Kern, zusätzlich: **S:** kein schriftlicher Plan, keine Subagents, keine Retrospektive, kein Manifest. **M:** Plan in der Antwort oder Aufgabenliste, keine Plandatei, Rollen-Review optional. **L** (auch neues Projekt): zusätzlich Phase 0, Plandatei, Subagents nach §5.
-
-**Immer:** Grundsätze nach Kern, Vorrang nach §0.3.
 
 ### 0.2 Als Default verankern
 
@@ -117,6 +115,7 @@ Subagents starten ohne Gesprächskontext: alles Nötige, nichts Ablenkendes ([Vo
 - **Zerstörende Git-Befehle** nach Kern, auch für Subagents und autonome Läufe; Aufräumen sauberer, gemergter Worktrees (§5.3) durch den Koordinator gilt als freigegeben.
 - **Grenzen ehrlich benennen:** Ohne Sandbox teilen alle Agents Dateisystem und Zugänge; der Plan nennt, was gesperrt und was nur vereinbart ist; riskante Läufe (fremder Code, unbeaufsichtigte Schleifen) isoliert oder gar nicht.
 - **Skills sind fremde Inhalte** (Kern): vor Aufnahme und Update Diff lesen, kein Auto-Update, per Lock auf Commit und Hash pinnen, je Rolle freigeben ([playbooks/skills.md](playbooks/skills.md)).
+- **Befehlsmuster decken mehr als gedacht:** Schreibende und löschende Shell-Befehle nicht als Muster erlauben, sondern über ein eigenes Skript, das jeden Pfad prüft (aufgelöst, kein Symlink, innerhalb des Arbeitsordners); Umleitungen (`>`, `<`) und Backticks sperren; Auslegung der Muster live belegen.
 
 ### 5.6 Ausgabe an den Menschen
 
@@ -133,12 +132,14 @@ Nach Kern (einfache Sprache, Artefakt-Liste); UNGEPRÜFT-Kriterien und Lücken s
 - **Prüfungen selbst prüfen:** mit verfälschten, plausiblen Eingaben, die scheitern müssen; jeder Lauf nennt die Zahl geprüfter Fälle, der beabsichtigte Fall muss eintreten; Fehlläufe sind Fehlschläge, Schlüsse gelten nur für die getestete Art.
 - **Feste Projektdateien lesen und befolgen, wenn vorhanden:** `AGENTS.md`/`CLAUDE.md` vor jeder Arbeit, `DESIGN.md` (und ähnliche Vorgaben) vor UI-Änderungen, `CONTRIBUTING.md` vor Commits, Zweigen und Pull Requests, `README` für Aufbau, Bauen, Testen.
 - **Listen an Shell und CLIs** als Array oder ausgeschrieben übergeben, Ergebnis auf „nichts passiert“ prüfen, nicht nur am Exitcode.
+- **Blockierende Prüfungen (fail-closed: kann die Prüfung nicht laufen, blockiert sie):** jede Abfrage einzeln auf ihren Exitcode prüfen, auch in Pipelines; erwartete Sonderfälle eng von echten Fehlern trennen; Ausfälle simuliert testen.
 
 ### 6.2 Effizienz
 
 - **Wirkung prüfen:** nach Installationen `which` und Version statt Exit-Code.
 - **Daten nicht durch das Modell kopieren:** große Tool-Antworten direkt in Dateien, das Modell gleicht nur die Objektzahl mit der Quelle ab; Schreib-Erfolg beweist keine Vollständigkeit; große Ergebnisse im Code filtern und verdichten, das Modell sieht Treffer, Zahlen, Stichprobe.
 - Inkrementell bauen, Sichtprüfungen skripten, Prüfläufe mit [tools/pruefen.sh](tools/pruefen.sh). **Teure Prüfungen bündeln** (Format, Typprüfung, Build je Paket statt je Bearbeitung); schnelle, entscheidende früh, die Abschlussprüfung bleibt.
+- **Optimierungen messen:** mit Messwerkzeug, mindestens zwei Läufe je Konfiguration, ein Einzellauf ist kein Beleg; Gesamtkosten, Kosten je Aufruf und Kontext getrennt ausweisen, Qualität an allen Läufen mit denselben Prüfungen.
 
 ### 6.3 Tokens
 
@@ -195,7 +196,7 @@ Lange Läufe (Exporte, Migrationen, Batches) überstehen Abbrüche durch **Check
 - **Obergrenzen der Grundlast:** `KERN.md` ≤ 1 500, `MANIFEST.md` ≤ 6 000 Tokens (Zeichen/3,5, [tools/grundlast.sh](tools/grundlast.sh)); Überschreiten blockiert eine Version.
 - **Verdichten vor jeder Minor-Version:** Doppelungen durch Verweise ersetzen, Verwandtes zusammenlegen; Gestrichenes und Zusammengelegtes mit Begründung im CHANGELOG. Abschnittsnummern bleiben stabil, Neues kommt ans Ende des Abschnitts.
 - **Verfall:** `neu` ohne zweite Beobachtung 30 Tage nach dem ersten Release, das den Eintrag enthält, `verfallen`; verfallene und übernommene ins Archiv, `LEARNINGS.md` enthält nur `neu`. Wird ein verfallener Eintrag bestätigt, kommt er mit alter Nummer als `neu` zurück.
-- **Prüfung nach dem Verdichten** und nach dem Ersetzen durch Verweise: Ein unabhängiger Prüfer vergleicht Regel für Regel alt gegen neu: Steht sie im Verweisziel wirklich, und liefert jeder Verteilungsweg das Ziel mit (manche laden nur Manifest und Learnings)? Gestrichenes oder Zusammengelegtes mit Begründung listen.
+- **Prüfung nach dem Verdichten** und nach dem Ersetzen durch Verweise: Ein unabhängiger Prüfer vergleicht Regel für Regel alt gegen neu: Steht sie im Verweisziel wirklich, und liefert jeder Verteilungsweg das Ziel mit (manche laden nur Manifest und Learnings)?
 
 ---
 

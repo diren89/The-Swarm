@@ -11,12 +11,15 @@ permissions:
   - { action: "question", resource: "*", effect: allow }
   - { action: "external_directory", resource: "*", effect: allow }
   - { action: "edit", resource: "*", effect: allow }
-  - { action: "shell", resource: "mv *", effect: allow }
-  - { action: "shell", resource: "git mv *", effect: allow }
+  # Verschieben nur nach Rückfrage: Das Muster passt auch auf Ziele außerhalb des Projekts und überschreibt dort (§5.5)
+  - { action: "shell", resource: "mv *", effect: ask }
+  - { action: "shell", resource: "git mv *", effect: ask }
   - { action: "shell", resource: "git diff *", effect: allow }
   - { action: "shell", resource: "git status *", effect: allow }
   - { action: "shell", resource: "ls *", effect: allow }
   - { action: "shell", resource: "*>*", effect: deny }
+  - { action: "shell", resource: "*<*", effect: deny }
+  - { action: "shell", resource: "*`*", effect: deny }
   - { action: "shell", resource: "*--output*", effect: deny }
   - { action: "read", resource: "*.env", effect: ask }
   - { action: "read", resource: "*.env.*", effect: ask }

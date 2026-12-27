@@ -29,6 +29,8 @@ permissions:
   - { action: "shell", resource: "sed -i*", effect: deny }
   - { action: "shell", resource: "perl -i*", effect: deny }
   - { action: "shell", resource: "*>*", effect: deny }
+  - { action: "shell", resource: "*<*", effect: deny }
+  - { action: "shell", resource: "*`*", effect: deny }
   - { action: "shell", resource: "tee *", effect: deny }
   - { action: "shell", resource: "curl *", effect: deny }
   - { action: "shell", resource: "wget *", effect: deny }

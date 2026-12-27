@@ -11,6 +11,20 @@ Einträge ziehen hierher um, sobald sich ihr Status von `neu` ändert (CONTRIBUT
 
 ---
 
+## 2026-12-27 · Prüfungen eines Regelwerks automatisiert
+
+Kontext: Ein Agent behob Review-Befunde an den Prüfskripten eines Regelwerks und lud den Stand in einem Zug hoch. L-069 stammt vom 2026-11-26 (Skill-Praxis und Regelwerk-Release), war kurz als verfallen archiviert und kam mit der zweiten Beobachtung zurück.
+
+### L-069 · Fail-closed-Gates verschlucken Fehler in Pipelines
+- **Beobachtung:** Ein als fail-closed beschriebenes Shell-Gate ließ Commits durch, weil Fehler von Abfragen in Prozesssubstitution, Pipelines oder einem „kein Repo → durchlassen“-Zweig nicht vom Normalfall unterschieden wurden; erst ein unabhängiger Review mit simulierten Ausfällen fand es, in mehreren Runden.
+- **Zweite Beobachtung:** Prüfung, Commit und Push standen in einem Befehl; die Prüfung lief durch `| tail -1`, ihr Exitcode ging verloren, und ein roter Stand wurde hochgeladen. Die Meldung „FAIL“ stand in der Ausgabe, hielt aber nichts auf. Erst die automatische Prüfung auf der Plattform machte es sichtbar. Danach liefen dieselben Schritte mit `set -e -o pipefail`.
+- **Regel:** Bei fail-closed jede Abfrage einzeln auf ihren Exitcode prüfen, erwartete Sonderfälle (z. B. kein Repo) eng von echten Fehlern trennen und Ausfälle per Wrapper simuliert testen.
+- **Auslöser:** Prüfskripte oder Hooks, die blockieren sollen, wenn sie nicht prüfen können.
+- **Beobachtungen:** 2
+- **Status:** übernommen §6.1
+
+---
+
 ## 2026-11-30 · Große Werkzeug-Ausgaben
 
 Kontext: Ein Koordinator wertete Statusausgaben vieler Skills und Datenexporte aus.
@@ -27,12 +41,55 @@ Kontext: Ein Koordinator wertete Statusausgaben vieler Skills und Datenexporte a
 
 Kontext: Externe Agent-Skills wurden nach Playbook und Pflege-Rolle in ein bestehendes Setup aufgenommen, aktualisiert und gegen Änderung geschützt; dazu kamen Erfahrungen aus der Pflege eines Regelwerks mit Prüfskripten und Pull Requests.
 
+### L-072 · Kein git stash bei Parallel-Agents
+- **Beobachtung:** Ein Umsetzer nutzte `git stash`/`pop` im Arbeitsbaum, in dem parallel andere Agents schrieben; deren Änderungen verschwanden kurz.
+- **Regel:** Im geteilten Arbeitsbaum stash, checkout und restore im Brief verbieten und, wo möglich, in den Rechten sperren.
+- **Beobachtungen:** 1
+- **Status:** verfallen
+
+### L-071 · Kein Platzhalter im Skriptpfad einer Shell-Freigabe
+- **Beobachtung:** Eine Allowlist erlaubte `bash */name.sh*`, während derselbe Agent in Ordner schreiben durfte; er hätte ein gleichnamiges Skript ablegen und ausführen können (vgl. L-040).
+- **Regel:** Shell-Freigaben für Skripte nur mit festem Pfad außerhalb der beschreibbaren Bereiche; maschinell prüfen.
+- **Beobachtungen:** 1
+- **Status:** verfallen
+
+### L-070 · Verweis-Verdichtung prüft alle Verteilungswege
+- **Beobachtung:** Eine Verdichtung ersetzte Manifest-Details durch Verweise auf eine Beitragsdatei; ein unterstützter Verteilungsweg lädt nur Manifest und Learnings, dort fehlte der Inhalt danach.
+- **Regel:** Vor dem Ersetzen durch einen Verweis prüfen, ob jeder Verteilungsweg das Verweisziel mitliefert; sonst Inhalt behalten.
+- **Beobachtungen:** 1
+- **Status:** übernommen §9.1
+
+### L-068 · Plattform-Merge setzt den Profilnamen als Autor
+- **Beobachtung:** Nach bereinigter Historie trug der Merge-Commit eines Pull Requests wieder den Anzeigenamen des Kontos, weil die Plattform den Merge im Namen des Profils erstellt.
+- **Regel:** Autorenregeln gelten auch für Plattform-Merges: Profilnamen vorher anpassen oder lokal mergen und pushen.
+- **Beobachtungen:** 1
+- **Status:** verfallen
+
 ### L-067 · Verdichten verliert leise Teilbedingungen
 - **Beobachtung:** Beim Kürzen eines Regelwerks unter eine feste Obergrenze und beim Verschlanken eines lokalen Ergänzungs-Skills auf Verweise ging eine Reihe von Regeln verloren oder wurde still abgeschwächt (Zusätze wie „gleichwertig“ oder „und Fehlschläge“ entfielen; einige Regeln standen im Verweisziel gar nicht). Erst ein Review Regel für Regel, alt gegen neu, fand sie. Zwei unabhängige Vorgänge an verschiedenen Tagen: Verdichtung des Regelwerks (12 abgeschwächte Regeln) und Verschlanken eines lokalen Skills (12 fehlende Regeln).
 - **Regel:** Nach jeder Verdichtung ein Review, das jede Regel alt gegen neu vergleicht und bei Verweisen prüft, ob das Ziel sie wirklich enthält; gestrichene oder zusammengelegte Regeln mit Begründung auflisten.
 - **Auslöser:** Kürzen unter eine Größengrenze, Ersetzen von Text durch Verweise.
 - **Beobachtungen:** 2
 - **Status:** übernommen §9.1
+
+### L-066 · Verwaiste Lock-Datei im Arbeitsordner
+- **Beobachtung:** Ein Statusskript liest die Projekt-Lock-Datei im aktuellen Ordner. Eine alte Datei im Benutzerordner erzeugte deshalb viele falsche Hash-Abweichungen. Der globale Lock der CLI hat ein anderes Format (Version 3, eigener Hash), das das Skript nicht prüfen kann.
+- **Regel:** Statusskripte für Agent-Skills, die eine Lock-Datei (gepinnte Skill-Stände) lesen, nur im Projektordner starten oder die Lock-Datei ausdrücklich angeben; verwaiste Locks im Benutzerordner entfernen. Lock-Format und -Version vor dem Hash-Vergleich prüfen.
+- **Beobachtungen:** 1
+- **Status:** verfallen
+
+### L-065 · Installer fremder Pakete: pinnen, Hooks auslassen
+- **Beobachtung:** Der offizielle Installer eines Skill-Pakets mit Plugin-Abhängigkeit lud ungepinnt von einem beweglichen Zweig (`curl | bash`); das Plugin brachte Hooks mit (Auto-Update bei jedem Shell-Aufruf, Sitzungsstart) und bot einen „schnellen Weg“ an, der Werkzeuge per `npx` aus Releases nachlädt. Sicher ging es mit Klon auf festem Commit, Symlink an den Kandidatenpfad, gepinnter Paketmanager-Version, `--frozen-lockfile` ohne Install-Skripte, ohne Plugin-Hooks, belegt durch eine Funktionsprobe im Wegwerfprojekt.
+- **Regel:** Fremde Installer lesen statt ausführen; auf festen Commit pinnen, Abhängigkeiten ohne Install-Skripte aus der Lock-Datei installieren, Hooks und Auto-Update nicht einrichten, Nachladewege (`npx`, Releases) meiden und die Wirkung an einem Wegwerfprojekt belegen.
+- **Auslöser:** Aufnahme von Skills, die ein Plugin außerhalb des Skill-Ordners brauchen.
+- **Beobachtungen:** 1
+- **Status:** verfallen
+
+### L-064 · Upstream-Umbau statt Update
+- **Beobachtung:** Ein Update-Check meldete nur „1 Update“. Tatsächlich hatte die Quelle fast alle Skills gelöscht und den verbleibenden durch einen völlig neuen ersetzt (sehr viele Dateien, Laufzeit Node und Browser, eigener Stop-Hook im Frontmatter).
+- **Regel:** Vor jedem Skill-Update Struktur, Dateizahl und Frontmatter (Hooks, Laufzeit, Abhängigkeiten) alt gegen neu vergleichen, nicht nur die Update-Meldung lesen; ein Umbau gilt als Neuaufnahme.
+- **Beobachtungen:** 1
+- **Status:** verfallen
 
 ---
 
@@ -138,6 +195,13 @@ Kontext: Ein Koordinator maß den Verbrauch seiner Agent-Hierarchie aus der Sitz
 - **Regel:** Prüfskripte werten den Exit-Code des Befehls selbst aus. Sie weisen die Zahl der ausgeführten Tests ohne übersprungene aus und melden null Tests als Fehler, wenn Tests erwartet sind. Warnungen kennzeichnen sie getrennt. Die Langausgabe gehört je Lauf in eine eigene Datei.
 - **Status:** übernommen §6.1 (Vorlage tools/pruefen.sh)
 
+### L-046 · Kosten über mehrere Läufe vergleichen
+- **Beobachtung:** Derselbe Auftrag kostete nach der Optimierung einmal 0,82 und einmal 1,07 (vorher 1,02), obwohl jeder einzelne Aufruf um 25–40 % billiger war. Die Kosten hingen vor allem an der Zahl der Prüf- und Korrekturrunden, nicht an der Grundlast. Bei kleinen Aufträgen ist die Streuung größer als die Ersparnis.
+- **Zweite Beobachtung:** L-078, Kostenanstieg lag innerhalb der Streuung zwischen zwei gleichen Läufen
+- **Regel:** Optimierungen mit einem Messwerkzeug und mindestens zwei Läufen je Konfiguration bewerten. Neben den Gesamtkosten Kosten je Aufruf und Kontext getrennt ausweisen, und die Qualität mit denselben Prüfungen an allen Läufen messen. Einzelläufe nicht als Beleg werten.
+- **Beobachtungen:** 2
+- **Status:** übernommen §6.2
+
 ### L-045 · Werkzeuge je Rolle sperren, Wirkung an der Grundlast messen
 - **Beobachtung:** Der Kontext beim ersten Aufruf (Grundlast) lag bei Rollen mit allen Diensten bei 25–33k Tokens, bei eng berechtigten Rollen bei 4–9k. Die Beschreibungen der angebundenen Dienste machten den Unterschied. Nur die Sammel-Schnittstelle der Dienste zu sperren erhöhte die Grundlast (von 22k auf 30k), weil das Werkzeug die Dienste dann einzeln auflistete. Erst Dienste, Sammel-Schnittstelle und Skill-Liste zusammen gesperrt senkten sie um 40–57 %.
 - **Regel:** Jede Rolle bekommt nur die Werkzeuge und Dienste, die sie braucht. Die Wirkung einer Sperre an der gemessenen Grundlast belegen, nicht an der Doku. Danach je Rolle eine Probe mit erlaubten und verbotenen Aufrufen, belegt im Sitzungsprotokoll.
@@ -179,6 +243,13 @@ Kontext: Ein Koordinator baute ein Oberflächen-Plugin für eine Desktop-App (Ü
 ## 2026-11-23 · Rechte eines Daten-Subagents härten
 
 Kontext: Ein Review fand Lücken in Skripten und Rechten eines Daten-Abrufers (kleines Modell). Die Korrekturen liefen über vier Runden mit Reviewer aus anderer Modellfamilie, dazu Live-Proben der Rechte und ein echter Abruf.
+
+### L-040 · Erlaubte Befehlsmuster decken mehr als gedacht
+- **Beobachtung:** Ein Muster wie `python3 skript.py *` ließ auch Umleitungen zu, das Skript konnte so an beliebige Stellen schreiben. Muster wie `rm -rf */_raw` oder `mv <Quelle>/* *` passen auch auf Leerzeichen und weitere Argumente und damit auf fremde Ziele. Ketten, Pipes und `$()` lehnte das Rechtesystem in der Probe dagegen ab.
+- **Zweite Beobachtung:** L-081, Freigabe „Prüfskript mit beliebigen Argumenten“ erlaubte über dessen Reparaturoption das Schreiben
+- **Regel:** Schreibende und löschende Shell-Befehle nicht als Muster erlauben, sondern über ein eigenes Skript, das jeden Pfad selbst prüft (aufgelöst, kein Symlink, innerhalb des Arbeitsordners). Umleitungen (`>`, `<`) und Backticks ausdrücklich sperren. Die Auslegung der Muster live belegen (L-039), nicht annehmen.
+- **Beobachtungen:** 2
+- **Status:** übernommen §5.5
 
 ### L-039 · Rechte-Proben an der Wirkung prüfen
 - **Beobachtung:** Ein Subagent probierte erlaubte und verbotene Shell-Aufrufe und meldete alle Umgehungsversuche als „abgelehnt“. Im Protokoll stand ein Aufruf mit Umleitung (`skript --help > /pfad`) aber als ausgeführt, und die Datei lag im Dateisystem. Ohne diesen Abgleich wäre eine Schreiblücke als geschlossen gemeldet worden.

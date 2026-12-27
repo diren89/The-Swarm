@@ -23,7 +23,7 @@ YAML-Kopf (`description`, `mode`, `steps`, `permissions`, auskommentiertes `mode
   - `coordinator-code`, `implementer`: Git-Zerstörer auf `deny` (`push`, `reset --hard`, `clean`, `branch -D/-d/--delete`, `tag -d/--delete`, `filter-branch`, `filter-repo`, `update-ref -d`, `worktree remove --force`, `checkout -- `, `restore`); `subagent`-Allowlist; `skill`-Allowlist (Skills einzeln freigeben).
   - `reviewer`: read-only (`edit` nur unter `.agent/work/`), Shell nur lesend per Denylist; `subagent` nur `scout`.
   - `researcher`, `scout`: read-only, Web, `edit` nur unter `.agent/work/`.
-  - `editor-lite`: `edit` erlaubt, Shell nur `mv`, `git mv`, `git diff`, `git status`, `ls`.
+  - `editor-lite`: `edit` erlaubt, Shell nur `git diff`, `git status`, `ls`; `mv` und `git mv` nur nach Rückfrage, weil das Muster auch Ziele außerhalb des Projekts trifft. Wer viel verschiebt, gibt stattdessen ein eigenes Skript mit Pfadprüfung frei (MANIFEST §5.5).
 - **Schrittlimit:** `steps` (`implementer` 50, `skill-master` 40, `reviewer` 30, `researcher` 30, `scout` 20, `editor-lite` 25). Bei Erreichen schreibt der Agent nur noch eine Zusammenfassung.
 - **Dienste und MCP-Werkzeuge:** In `coordinator-code` und `implementer` steht ein Kommentar, an dessen Stelle Sperren für Dienste der eigenen Installation gehören (`{ action: "<dienst>_*", resource: "*", effect: deny }`). Der `coordinator-code` soll einen schlanken Werkzeugsatz haben (§5.1.2).
 
