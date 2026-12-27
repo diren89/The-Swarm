@@ -4,6 +4,15 @@ Kontext und Beobachtung zu jedem Eintrag in [LEARNINGS.md](../LEARNINGS.md), gle
 
 ---
 
+## 2026-12-27 · Regelwerk mit und ohne verglichen
+
+Kontext: Ein Agent verglich dieselben Aufgaben mit und ohne Regelwerk: ein Feature und ein dreiteiliges Paket in einem kleinen Übungsprojekt, je drei Läufe je Seite, ein Modell, Bewertung durch ein vorab fixiertes Skript.
+
+### L-087 · Projektregeln vor der ersten Änderung lesen
+- **Beobachtung:** Alle zwölf Läufe erfüllten den Auftrag vollständig. Beim größeren Paket verfehlten vier von sechs Läufen eine Regel, die nur in der `CONTRIBUTING.md` stand (Kopien der Doku gleich halten): alle drei ohne und einer der drei mit Regelwerk. Keiner der vier hatte die Datei gelesen; der Lauf mit Regelwerk kannte die Vorgabe „vor Commits, Zweigen und Pull Requests“ und hat nichts committet. Grenze: eine einzelne, selbst eingebaute Regel.
+
+---
+
 ## 2026-12-27 · Fremdes Werkzeug zum Kontextsparen bewertet
 
 Kontext: Ein Agent prüfte für ein Regelwerk, ob sich Ideen aus einem fremden Plugin übernehmen lassen, das große Werkzeug-Ausgaben aus dem Kontext hält. Grundlage waren dessen Dokumentation und veröffentlichte Messungen; das Plugin wurde nicht installiert, nichts wurde nachgemessen.
@@ -46,6 +55,7 @@ Kontext: Ein Koordinator auf einem großen Modell übergab eine zu groß geworde
 
 ### L-077 · Messaufgaben mit fester Stufe
 - **Beobachtung:** Die ersten Messaufgaben waren klein. Der Koordinator stufte alle Läufe als einfach ein und erledigte sie ohne Subagent; die zu messenden Delegations-Maßnahmen konnten dort gar nicht wirken. Erst größere Aufgaben mit ausdrücklich verlangter Stufe und unabhängigem Prüfer ergaben eine brauchbare Basis.
+- **Zweite Beobachtung:** (2026-12-27) In einem Vergleich mit und ohne Regelwerk erfüllten alle Läufe beider Seiten jedes Kriterium aus dem Auftrag, auch bei einer eigens schwerer gewählten Aufgabe. Sichtbar wurden nur höhere Kosten und Dauer mit Regelwerk (Median 0,72 statt 0,55 USD und 317 statt 235 Sekunden); ein Vorteil beim Auftrag hätte sich nicht zeigen können.
 
 ### L-078 · Kostenregeln an Gesamtkosten messen
 - **Beobachtung:** Zwei Regeln für den Koordinator (mehr an Subagents abgeben; keine eigenen Aufrufe nur für Statusmeldungen) senkten seinen Kostenanteil deutlich und seine eigenen Kosten leicht, bei gleicher Qualität. Die Gesamtkosten stiegen dabei, weil die Arbeit zur Umsetzer-Rolle wanderte und die Grundlast des Koordinators je Aufruf blieb. Eine geplante Kontextgrenze hätte nie gegriffen, weil der Kontext bei diesen Aufgaben weit darunter blieb.

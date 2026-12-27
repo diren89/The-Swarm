@@ -6,6 +6,15 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 
 ---
 
+## 2026-12-27 · Regelwerk mit und ohne verglichen
+
+### L-087 · Projektregeln vor der ersten Änderung lesen
+- **Regel:** Schärft §6.1: `CONTRIBUTING.md` und ähnliche Dateien vor der ersten Änderung lesen, nicht erst vor Commit, Zweig oder Pull Request. Regeln zu Kopien, Doku und Stil gelten schon für die Änderung.
+- **Beobachtungen:** 1
+- **Status:** neu
+
+---
+
 ## 2026-12-27 · Fremdes Werkzeug zum Kontextsparen bewertet
 
 ### L-085 · Gesicherter Stand: Auftrag, Fehler, Pfade
@@ -59,8 +68,8 @@ Erfahrungen aus realen Aufgaben, allgemein formuliert, neueste oben. Hier stehen
 - **Status:** neu
 
 ### L-077 · Messaufgaben mit fester Stufe
-- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst.
-- **Beobachtungen:** 1
+- **Regel:** Messaufgaben für Orchestrierungs-Maßnahmen so groß wählen und so beauftragen, dass der gemessene Ablauf sicher eintritt (Stufe im Auftrag nennen). Erst prüfen, ob die Basis den Mechanismus überhaupt auslöst und ob sie ohne die Maßnahme Fehler macht; löst sie alles, kann die Messung keinen Qualitätsgewinn zeigen.
+- **Beobachtungen:** 2
 - **Status:** neu
 
 ### L-078 · Kostenregeln an Gesamtkosten messen
