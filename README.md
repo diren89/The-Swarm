@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/the-swarm-banner.svg" alt="The Swarm – Arbeitswissen für KI-Agents, die koordiniert in Phasen arbeiten" width="720"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/the-swarm-banner-dark.png"><img src="assets/the-swarm-banner-light.png" alt="The Swarm – Arbeitswissen für KI-Agents, die koordiniert in Phasen arbeiten" width="720"></picture></p>
 
 # The Swarm
 
@@ -67,7 +67,7 @@ Mit lokalem Klon (`~/.the-swarm`, auf den neuesten Tag ausgecheckt, Update per `
 | [tools/grundlast.sh](tools/grundlast.sh) | Prüft die Ladegröße: Kern höchstens 1 500, Manifest höchstens 6 000 Tokens |
 | [tools/learnings-pruefen.py](tools/learnings-pruefen.py) | read-only: Learnings-Dateien auf Vollständigkeit prüfen, Verfallsfristen zeigen; Selbsttest `tools/test-learnings-pruefen.sh` |
 | [tools/version.py](tools/version.py) | Prüft oder setzt die Versionsnummer in allen Dateien; Selbsttest `tools/test-version.sh` |
-| [tools/alle-pruefungen.sh](tools/alle-pruefungen.sh) | Startet alle Prüfungen parallel; läuft auch automatisch bei jedem Push und Pull Request |
+| [tools/alle-pruefungen.sh](tools/alle-pruefungen.sh) | Startet alle Prüfungen parallel; läuft auch automatisch bei jedem Pull Request und auf `main` |
 | [tools/update.sh](tools/update.sh) | Aktualisiert den lokalen Klon auf den neuesten Tag, zeigt vorher den Diff |
 | [tools/skills-status.sh](tools/skills-status.sh) | read-only: installierte Skills mit Herkunft, Beschreibungs-Tokens, Ausblendung und Hash-Abgleich zum Lock; Selbsttest `tools/test-skills-status.sh` |
 | [beispiele/](beispiele/README.md) | Optionale Beispiel-Rollen (inkl. Pflege-Rolle `skill-master`) und Skills für OpenCode, Claude Code und Codex CLI, Modelle als Platzhalter |

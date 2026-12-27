@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Startet alle Prüfungen des Repos parallel; dieselben laufen bei jedem Push und Pull Request (.github/workflows/pruefen.yml).
+# Startet alle Prüfungen des Repos parallel; dieselben laufen bei jedem Pull Request und auf main (.github/workflows/pruefen.yml).
 # Aufruf:  bash tools/alle-pruefungen.sh      Exit: 0 = alle bestanden, 1 = mindestens eine gescheitert
 set -u
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE

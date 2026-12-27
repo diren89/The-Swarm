@@ -1,8 +1,9 @@
 # Startet tools/alle-pruefungen.sh. Bewusst ohne fremde Aktionen (playbooks/sicherheit.md, Lieferkette): Der Stand wird mit git geholt.
 name: Prüfen
+# Arbeitszweige prüft der Pull Request; push nur auf main, sonst liefe jede Prüfung doppelt (macOS-Rechner sind knapp).
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
